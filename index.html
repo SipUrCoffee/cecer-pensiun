@@ -4,7 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pencatatan Arsip Tercecer Pensiun</title>
+    <!-- Tailwind CSS untuk styling responsif -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- SheetJS (XLSX) untuk fitur Ekspor Kinerja ke Excel -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
@@ -34,13 +37,16 @@
 
     <div class="w-full max-w-2xl mx-auto relative">
         
-        <!-- HALAMAN MUKA / LOGIN -->
+        <!-- ================================================================ -->
+        <!-- 1. HALAMAN MUKA / PILIH PETUGAS                                  -->
+        <!-- ================================================================ -->
         <div id="loginView" class="bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300 block">
             <div class="bg-blue-600 px-6 py-6 text-center">
                 <h1 class="text-xl md:text-2xl font-bold text-white tracking-wide">PENCATATAN ARSIP TERCECER PENSIUN</h1>
+                <p class="text-blue-100 mt-2 text-sm">Pilih Nama Anda Untuk Memulai</p>
             </div>
 
-            <!-- Banner Total Kinerja -->
+            <!-- Banner Total Kinerja Keseluruhan -->
             <div class="bg-blue-50 border-b border-blue-100 p-4 text-center">
                 <p class="text-sm md:text-base text-blue-800">
                     Total Kinerja per tanggal <span id="currentDateDisplay" class="font-bold"></span> : <span id="totalKinerjaDisplay" class="font-bold text-lg text-blue-900">Memuat...</span> NIP
@@ -48,7 +54,7 @@
             </div>
             
             <div class="p-6 md:p-8 space-y-6">
-                <!-- Dropdown Pilih Nama Petugas -->
+                <!-- Dropdown Pilih Nama Petugas (Urut Abjad) -->
                 <div class="space-y-2">
                     <label for="userDropdown" class="block text-sm font-semibold text-gray-700">Nama Petugas</label>
                     <select id="userDropdown" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-gray-50 outline-none cursor-pointer">
@@ -68,19 +74,136 @@
                     Masuk ke Form
                 </button>
 
-                <!-- Tombol Lihat Data di Halaman Muka -->
-                <div class="pt-4 mt-6 border-t border-gray-100">
-                    <button type="button" id="btnLihatData" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-3 px-4 rounded-lg shadow-sm border border-gray-300 transition-colors flex justify-center items-center">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                <!-- Tombol Login Admin -->
+                <div class="pt-4 border-t border-gray-100">
+                    <button type="button" id="btnLoginAdmin" class="w-full bg-gray-800 hover:bg-gray-900 text-white font-semibold py-3 px-4 rounded-lg shadow-sm transition-colors flex justify-center items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                         </svg>
-                        Lihat Data Tersimpan
+                        Login Admin
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- HALAMAN FORM PENGISIAN DATA -->
+        <!-- ================================================================ -->
+        <!-- 2. HALAMAN LOGIN ADMIN                                           -->
+        <!-- ================================================================ -->
+        <div id="adminLoginView" class="hidden bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300">
+            <div class="bg-gray-800 px-6 py-6 text-center">
+                <h1 class="text-xl md:text-2xl font-bold text-white tracking-wide">LOGIN ADMIN</h1>
+                <p class="text-gray-300 mt-2 text-sm">Masukkan Kredensial Administrator</p>
+            </div>
+
+            <div class="p-6 md:p-8 space-y-5">
+                <div class="space-y-2">
+                    <label for="adminUsername" class="block text-sm font-semibold text-gray-700">Username</label>
+                    <input type="text" id="adminUsername" placeholder="Masukkan Username" autocomplete="off" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-700 focus:border-gray-700 outline-none">
+                </div>
+
+                <div class="space-y-2">
+                    <label for="adminPassword" class="block text-sm font-semibold text-gray-700">Password</label>
+                    <div class="relative">
+                        <input type="password" id="adminPassword" placeholder="Masukkan Password" class="w-full p-3 pr-16 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-700 focus:border-gray-700 outline-none">
+                        <button type="button" id="toggleAdminPwd" class="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-gray-700 text-xs font-medium">
+                            Lihat
+                        </button>
+                    </div>
+                </div>
+
+                <p id="adminLoginError" class="text-red-500 text-xs hidden"></p>
+
+                <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                    <button type="button" id="btnSubmitAdminLogin" class="w-full sm:w-1/2 bg-gray-800 hover:bg-gray-900 text-white font-semibold py-3 px-4 rounded-lg shadow transition-colors flex justify-center items-center">
+                        Masuk Admin
+                    </button>
+                    <button type="button" id="btnBackFromAdminLogin" class="w-full sm:w-1/2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-3 px-4 rounded-lg border border-gray-300 transition-colors flex justify-center items-center">
+                        Kembali
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- 3. HALAMAN KHUSUS ADMIN (CAPAIAN KINERJA PETUGAS)                -->
+        <!-- ================================================================ -->
+        <div id="adminView" class="hidden bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300">
+            <div class="bg-gray-800 px-6 py-4 flex justify-between items-center">
+                <div>
+                    <h1 class="text-lg md:text-xl font-bold text-white tracking-wide">CAPAIAN KINERJA PETUGAS</h1>
+                    <p class="text-xs text-gray-300">Dashboard Administrator</p>
+                </div>
+                <button type="button" id="btnLogoutAdmin" class="bg-red-600 hover:bg-red-700 text-white text-xs md:text-sm font-semibold px-4 py-2 rounded-lg shadow transition-colors">
+                    Keluar
+                </button>
+            </div>
+
+            <!-- Filter Rentang Tanggal -->
+            <div class="bg-gray-50 border-b border-gray-200 p-5 md:p-6">
+                <p class="text-sm font-semibold text-gray-700 mb-3">Filter Rentang Tanggal</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label for="adminStartDate" class="block text-xs font-medium text-gray-600">Tanggal Mulai</label>
+                        <input type="date" id="adminStartDate" class="w-full p-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white outline-none text-sm">
+                    </div>
+                    <div class="space-y-1">
+                        <label for="adminEndDate" class="block text-xs font-medium text-gray-600">Tanggal Akhir</label>
+                        <input type="date" id="adminEndDate" class="w-full p-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white outline-none text-sm">
+                    </div>
+                </div>
+                <div class="mt-4 flex flex-wrap gap-3">
+                    <button type="button" id="btnFilterAdmin" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2.5 rounded-lg shadow-sm transition-colors">
+                        Terapkan Filter
+                    </button>
+                    <button type="button" id="btnResetFilterAdmin" class="bg-white hover:bg-gray-100 text-gray-700 text-sm font-semibold px-4 py-2.5 rounded-lg border border-gray-300 transition-colors">
+                        Tampilkan Semua
+                    </button>
+                </div>
+            </div>
+
+            <!-- Info Periode & Tombol Ekspor Kinerja -->
+            <div class="px-6 pt-5 pb-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div class="text-sm text-gray-600">
+                    Periode: <span id="adminPeriodLabel" class="font-semibold text-gray-900">Semua Waktu</span>
+                </div>
+                <button type="button" id="btnEksporKinerja" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2.5 rounded-lg shadow transition-colors flex items-center justify-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    Ekspor Kinerja
+                </button>
+            </div>
+
+            <!-- Tabel Akumulasi Kinerja Petugas -->
+            <div class="px-6 pb-6">
+                <div class="overflow-x-auto rounded-lg border border-gray-200">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-100">
+                            <tr>
+                                <th scope="col" class="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider w-14">No</th>
+                                <th scope="col" class="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Nama Petugas</th>
+                                <th scope="col" class="px-4 py-3 text-right text-xs font-bold text-gray-600 uppercase tracking-wider">Jumlah NIP Diinput</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminKinerjaBody" class="bg-white divide-y divide-gray-200 text-sm">
+                            <tr>
+                                <td colspan="3" class="px-4 py-6 text-center text-gray-500">Memuat data kinerja...</td>
+                            </tr>
+                        </tbody>
+                        <tfoot class="bg-blue-50 border-t-2 border-blue-200">
+                            <tr>
+                                <td colspan="2" class="px-4 py-3 text-sm font-bold text-blue-900">Total Keseluruhan</td>
+                                <td id="adminTotalNip" class="px-4 py-3 text-right text-base font-bold text-blue-900">0 NIP</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- 4. HALAMAN FORM PENGISIAN DATA PETUGAS                           -->
+        <!-- ================================================================ -->
         <div id="formView" class="hidden bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300">
             <div class="bg-blue-600 px-6 py-4 flex justify-between items-center">
                 <h1 class="text-lg md:text-xl font-bold text-white tracking-wide">FORM ARSIP</h1>
@@ -89,9 +212,23 @@
                     <span id="activeUserDisplay" class="text-sm font-bold text-white leading-tight">...</span>
                 </div>
             </div>
+
+            <!-- Banner Jumlah NIP Diinput User Hari Ini -->
+            <div class="bg-blue-50 border-b border-blue-100 px-6 py-3 text-center text-sm">
+                <span class="text-blue-800">
+                    Input Anda Hari Ini (<span id="formDateDisplay" class="font-semibold"></span>) : <span id="userTodayDisplay" class="font-bold text-base text-blue-900">Memuat...</span> NIP
+                </span>
+            </div>
             
             <form id="arsipForm" class="p-6 md:p-8 space-y-6">
-                <!-- Kolom NIP -->
+                <!-- Kolom Tanggal (Selalu Terbuka) -->
+                <div class="space-y-2">
+                    <label for="tanggal" class="block text-sm font-semibold text-gray-700">Tanggal Penginputan</label>
+                    <input type="date" id="tanggal" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-gray-50 outline-none">
+                    <p id="tanggalError" class="text-red-500 text-xs mt-1 hidden"></p>
+                </div>
+
+                <!-- Kolom NIP (Numerik Mode) -->
                 <div class="space-y-2">
                     <label class="block text-sm font-semibold text-gray-700">NIP (Nomor Induk Pegawai)</label>
                     <div class="flex flex-col sm:flex-row gap-3">
@@ -100,33 +237,48 @@
                             <option value="lama">NIP Lama (8 Digit)</option>
                         </select>
                         <div class="w-full sm:w-2/3 relative">
-                            <input type="text" id="nip" placeholder="Contoh: 198001012010011001 (18 Digit)" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+                            <input type="text" id="nip" inputmode="numeric" pattern="[0-9]*" placeholder="Contoh: 198001012010011001 (18 Digit)" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
                             <p id="nipError" class="text-red-500 text-xs mt-1 hidden"></p>
                         </div>
                     </div>
                 </div>
 
+                <!-- Kolom Instansi (Hanya Alfabet) -->
                 <div class="space-y-2">
                     <label for="instansi" class="block text-sm font-semibold text-gray-700">Instansi</label>
-                    <input type="text" id="instansi" disabled class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100 disabled:cursor-not-allowed">
+                    <input type="text" id="instansi" placeholder="Contoh: BKN" disabled class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100 disabled:cursor-not-allowed">
                     <p id="instansiError" class="text-red-500 text-xs mt-1 hidden"></p>
                 </div>
 
+                <!-- Kolom Lantai (Dropdown 3, 4, 5) -->
+                <div class="space-y-2">
+                    <label for="lantai" class="block text-sm font-semibold text-gray-700">Lantai</label>
+                    <select id="lantai" disabled class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-gray-50 outline-none disabled:bg-gray-100 disabled:cursor-not-allowed">
+                        <option value="" disabled selected>-- Pilih Lantai --</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                    <p id="lantaiError" class="text-red-500 text-xs mt-1 hidden"></p>
+                </div>
+
+                <!-- Kolom Rollopack (3 Digit Angka) -->
                 <div class="space-y-2">
                     <label for="rollopack" class="block text-sm font-semibold text-gray-700">Rollopack (3 Digit)</label>
-                    <input type="text" id="rollopack" disabled maxlength="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100 disabled:cursor-not-allowed">
+                    <input type="text" id="rollopack" inputmode="numeric" pattern="[0-9]*" disabled maxlength="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100 disabled:cursor-not-allowed">
                     <p id="rollopackError" class="text-red-500 text-xs mt-1 hidden"></p>
                 </div>
 
+                <!-- Dynamic Fields: Lemari & Rak (Muncul setelah Rollopack 3 Digit) -->
                 <div id="lemariRakContainer" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
                     <div class="space-y-2">
                         <label for="lemari" class="block text-sm font-semibold text-gray-700">Lemari (1 Digit)</label>
-                        <input type="text" id="lemari" disabled maxlength="1" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100 disabled:cursor-not-allowed">
+                        <input type="text" id="lemari" inputmode="numeric" pattern="[0-9]*" disabled maxlength="1" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100 disabled:cursor-not-allowed">
                         <p id="lemariError" class="text-red-500 text-xs mt-1 hidden"></p>
                     </div>
                     <div class="space-y-2">
                         <label for="rak" class="block text-sm font-semibold text-gray-700">Rak (1 Digit)</label>
-                        <input type="text" id="rak" disabled maxlength="1" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100 disabled:cursor-not-allowed">
+                        <input type="text" id="rak" inputmode="numeric" pattern="[0-9]*" disabled maxlength="1" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100 disabled:cursor-not-allowed">
                         <p id="rakError" class="text-red-500 text-xs mt-1 hidden"></p>
                     </div>
                 </div>
@@ -145,10 +297,9 @@
 
     <script>
         // ====================================================================
-        // KONFIGURASI API (Untuk Penggunaan di Luar Apps Script)
+        // KONFIGURASI API (Tempel URL Web App dari Google Apps Script di sini)
         // ====================================================================
         const GOOGLE_WEB_APP_URL = ""; 
-        const SPREADSHEET_URL = "";    // Opsional (Jika ingin tombol Lihat Data berfungsi secara offline)
         // ====================================================================
 
         document.addEventListener('DOMContentLoaded', () => {
@@ -156,7 +307,9 @@
             const form = document.getElementById('arsipForm');
             const nipType = document.getElementById('jenisNip');
             const nipInput = document.getElementById('nip');
+            const tanggalInput = document.getElementById('tanggal');
             const instansiInput = document.getElementById('instansi');
+            const lantaiInput = document.getElementById('lantai');
             const rollopackInput = document.getElementById('rollopack');
             const lemariContainer = document.getElementById('lemariRakContainer');
             const lemariInput = document.getElementById('lemari');
@@ -166,30 +319,29 @@
             const userDropdown = document.getElementById('userDropdown');
             const btnMasuk = document.getElementById('btnMasuk');
 
-            // --- Menampilkan Tanggal Hari Ini ---
+            // --- Menampilkan Tanggal Hari Ini di Banner ---
             const dateOptions = { day: 'numeric', month: 'long', year: 'numeric' };
             const todayStr = new Date().toLocaleDateString('id-ID', dateOptions);
             document.getElementById('currentDateDisplay').textContent = todayStr;
+            document.getElementById('formDateDisplay').textContent = todayStr;
 
-            // --- Memuat Total Kinerja NIP ---
+            // --- Memuat Total Kinerja NIP Keseluruhan ---
             function loadTotalKinerja() {
                 if (typeof google !== 'undefined' && google.script && google.script.run) {
-                    // Berjalan di dalam Google Apps Script
                     google.script.run
                         .withSuccessHandler(function(total) {
                             document.getElementById('totalKinerjaDisplay').textContent = total;
                         })
                         .getTotalKinerja();
                 } else if (GOOGLE_WEB_APP_URL !== "") {
-                    // Berjalan sebagai API eksternal
                     fetch(GOOGLE_WEB_APP_URL + "?action=getTotal")
                         .then(res => res.json())
                         .then(data => {
-                            if(data.status === 'success') {
+                            if (data.status === 'success') {
                                 document.getElementById('totalKinerjaDisplay').textContent = data.total;
                             }
                         })
-                        .catch(err => {
+                        .catch(() => {
                             document.getElementById('totalKinerjaDisplay').textContent = "-";
                         });
                 } else {
@@ -197,18 +349,299 @@
                 }
             }
 
-            // --- Update UI Total Kinerja Pasca Penyimpanan ---
+            // --- Update UI Total Kinerja Keseluruhan Pasca Penyimpanan ---
             function updateTotalKinerjaUI() {
                 const totalEl = document.getElementById('totalKinerjaDisplay');
-                const currentVal = parseInt(totalEl.textContent);
-                if(!isNaN(currentVal)) {
+                const currentVal = parseInt(totalEl.textContent, 10);
+                if (!isNaN(currentVal)) {
                     totalEl.textContent = currentVal + 1;
                 }
             }
-            
-            loadTotalKinerja(); // Panggil saat aplikasi baru dibuka
 
-            // --- FUNGSI LOGIN / LOGOUT ---
+            // --- Memuat Jumlah NIP User Hari Ini ---
+            function loadTodayKinerja(petugas) {
+                const userTodayEl = document.getElementById('userTodayDisplay');
+                userTodayEl.textContent = "Memuat...";
+
+                if (typeof google !== 'undefined' && google.script && google.script.run) {
+                    google.script.run
+                        .withSuccessHandler(function(stats) {
+                            userTodayEl.textContent = stats.userHariIni;
+                        })
+                        .withFailureHandler(function() {
+                            userTodayEl.textContent = "-";
+                        })
+                        .getKinerjaHariIni(petugas);
+                } else if (GOOGLE_WEB_APP_URL !== "") {
+                    fetch(GOOGLE_WEB_APP_URL + "?action=getTodayTotal&petugas=" + encodeURIComponent(petugas))
+                        .then(res => res.json())
+                        .then(data => {
+                            if (data.status === 'success') {
+                                userTodayEl.textContent = data.userHariIni;
+                            }
+                        })
+                        .catch(() => {
+                            userTodayEl.textContent = "-";
+                        });
+                } else {
+                    userTodayEl.textContent = "0";
+                }
+            }
+
+            // --- Update UI Jumlah NIP User Hari Ini Pasca Penyimpanan ---
+            function updateTodayKinerjaUI() {
+                const userTodayEl = document.getElementById('userTodayDisplay');
+                const currentUserVal = parseInt(userTodayEl.textContent, 10);
+                if (!isNaN(currentUserVal)) {
+                    userTodayEl.textContent = currentUserVal + 1;
+                }
+            }
+            
+            loadTotalKinerja();
+
+            // ================================================================
+            // LOGIKA LOGIN & DASHBOARD ADMIN
+            // ================================================================
+            const ADMIN_CRED_USER = "Admin";
+            const ADMIN_CRED_PASS = "wovendream";
+            let adminKinerjaCache = [];
+            let adminTotalCache = 0;
+
+            const daftarPetugasDefault = [
+                "Alfira Risty Elmagita",
+                "Anggi Bhimantara",
+                "Edward Sampe Sangap",
+                "Erika",
+                "Ifal Putra",
+                "Razanita Mayana Saragih",
+                "Riyandi Darmawan Putra",
+                "Saffa Dwi Ryanto"
+            ];
+
+            document.getElementById('btnLoginAdmin').addEventListener('click', () => {
+                document.getElementById('adminUsername').value = "";
+                document.getElementById('adminPassword').value = "";
+                document.getElementById('adminLoginError').classList.add('hidden');
+                document.getElementById('loginView').classList.add('hidden');
+                document.getElementById('adminLoginView').classList.remove('hidden');
+                document.getElementById('adminUsername').focus();
+            });
+
+            document.getElementById('btnBackFromAdminLogin').addEventListener('click', () => {
+                document.getElementById('adminLoginView').classList.add('hidden');
+                document.getElementById('loginView').classList.remove('hidden');
+            });
+
+            document.getElementById('toggleAdminPwd').addEventListener('click', function() {
+                const pwdInput = document.getElementById('adminPassword');
+                if (pwdInput.type === 'password') {
+                    pwdInput.type = 'text';
+                    this.textContent = 'Sembunyikan';
+                } else {
+                    pwdInput.type = 'password';
+                    this.textContent = 'Lihat';
+                }
+            });
+
+            function handleAdminLogin() {
+                const usernameVal = document.getElementById('adminUsername').value.trim();
+                const passwordVal = document.getElementById('adminPassword').value;
+                const errEl = document.getElementById('adminLoginError');
+
+                if (usernameVal === ADMIN_CRED_USER && passwordVal === ADMIN_CRED_PASS) {
+                    errEl.classList.add('hidden');
+                    document.getElementById('adminLoginView').classList.add('hidden');
+                    document.getElementById('adminView').classList.remove('hidden');
+                    document.getElementById('adminStartDate').value = "";
+                    document.getElementById('adminEndDate').value = "";
+                    showNotification('Login Admin berhasil!', 'success');
+                    loadAdminKinerja("", "");
+                } else {
+                    errEl.textContent = "Username atau Password Admin salah!";
+                    errEl.classList.remove('hidden');
+                    showNotification('Username atau Password salah!', 'error');
+                }
+            }
+
+            document.getElementById('btnSubmitAdminLogin').addEventListener('click', handleAdminLogin);
+            ['adminUsername', 'adminPassword'].forEach(id => {
+                document.getElementById(id).addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        handleAdminLogin();
+                    }
+                });
+            });
+
+            document.getElementById('btnLogoutAdmin').addEventListener('click', () => {
+                document.getElementById('adminView').classList.add('hidden');
+                document.getElementById('loginView').classList.remove('hidden');
+                loadTotalKinerja();
+            });
+
+            function formatTanggalIndo(dateStr) {
+                if (!dateStr) return "";
+                const parts = dateStr.split("-");
+                if (parts.length !== 3) return dateStr;
+                const d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+                return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+            }
+
+            function renderAdminTable(rekapList, totalAll) {
+                const tbody = document.getElementById('adminKinerjaBody');
+                const totalEl = document.getElementById('adminTotalNip');
+                adminKinerjaCache = rekapList;
+                adminTotalCache = totalAll;
+
+                tbody.innerHTML = "";
+                if (!rekapList || rekapList.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="3" class="px-4 py-6 text-center text-gray-500">Tidak ada data ditemukan.</td></tr>';
+                    totalEl.textContent = "0 NIP";
+                    return;
+                }
+
+                rekapList.forEach((item, index) => {
+                    const tr = document.createElement('tr');
+                    tr.className = "hover:bg-gray-50 transition-colors";
+                    tr.innerHTML = `
+                        <td class="px-4 py-3 whitespace-nowrap text-gray-600">${index + 1}</td>
+                        <td class="px-4 py-3 whitespace-nowrap font-medium text-gray-900">${item.nama}</td>
+                        <td class="px-4 py-3 whitespace-nowrap text-right font-semibold text-blue-700">${item.jumlah} NIP</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+
+                totalEl.textContent = `${totalAll} NIP`;
+            }
+
+            function loadAdminKinerja(startDate, endDate) {
+                const tbody = document.getElementById('adminKinerjaBody');
+                const periodLabel = document.getElementById('adminPeriodLabel');
+                tbody.innerHTML = '<tr><td colspan="3" class="px-4 py-6 text-center text-gray-500">Memuat data kinerja...</td></tr>';
+
+                if (startDate && endDate) {
+                    periodLabel.textContent = `${formatTanggalIndo(startDate)} s/d ${formatTanggalIndo(endDate)}`;
+                } else if (startDate) {
+                    periodLabel.textContent = `Mulai ${formatTanggalIndo(startDate)}`;
+                } else if (endDate) {
+                    periodLabel.textContent = `Sampai ${formatTanggalIndo(endDate)}`;
+                } else {
+                    periodLabel.textContent = "Semua Waktu";
+                }
+
+                if (typeof google !== 'undefined' && google.script && google.script.run) {
+                    google.script.run
+                        .withSuccessHandler((res) => {
+                            renderAdminTable(res.rekap || [], res.total || 0);
+                        })
+                        .withFailureHandler((err) => {
+                            tbody.innerHTML = '<tr><td colspan="3" class="px-4 py-6 text-center text-red-500">Gagal memuat data kinerja.</td></tr>';
+                            showNotification('Gagal memuat data: ' + err, 'error');
+                        })
+                        .getRekapKinerja(startDate, endDate);
+                } else if (GOOGLE_WEB_APP_URL !== "") {
+                    const params = new URLSearchParams({
+                        action: 'getRekapKinerja',
+                        startDate: startDate || '',
+                        endDate: endDate || ''
+                    });
+                    fetch(`${GOOGLE_WEB_APP_URL}?${params.toString()}`)
+                        .then(res => res.json())
+                        .then(data => {
+                            if (data.status === 'success') {
+                                renderAdminTable(data.rekap || [], data.total || 0);
+                            } else {
+                                tbody.innerHTML = '<tr><td colspan="3" class="px-4 py-6 text-center text-red-500">Gagal memuat data kinerja.</td></tr>';
+                            }
+                        })
+                        .catch(() => {
+                            tbody.innerHTML = '<tr><td colspan="3" class="px-4 py-6 text-center text-red-500">Gagal menghubungi server.</td></tr>';
+                        });
+                } else {
+                    const fallbackData = daftarPetugasDefault.map(nama => ({ nama, jumlah: 0 }));
+                    renderAdminTable(fallbackData, 0);
+                }
+            }
+
+            document.getElementById('btnFilterAdmin').addEventListener('click', () => {
+                const startDate = document.getElementById('adminStartDate').value;
+                const endDate = document.getElementById('adminEndDate').value;
+
+                if (startDate && endDate && startDate > endDate) {
+                    showNotification('Tanggal Mulai tidak boleh melebihi Tanggal Akhir!', 'error');
+                    return;
+                }
+                loadAdminKinerja(startDate, endDate);
+            });
+
+            document.getElementById('btnResetFilterAdmin').addEventListener('click', () => {
+                document.getElementById('adminStartDate').value = "";
+                document.getElementById('adminEndDate').value = "";
+                loadAdminKinerja("", "");
+            });
+
+            // --- FUNGSI EKSPOR KINERJA KE EXCEL ---
+            document.getElementById('btnEksporKinerja').addEventListener('click', () => {
+                if (!adminKinerjaCache || adminKinerjaCache.length === 0) {
+                    showNotification('Tidak ada data kinerja untuk diekspor.', 'error');
+                    return;
+                }
+
+                const startDate = document.getElementById('adminStartDate').value;
+                const endDate = document.getElementById('adminEndDate').value;
+                const periodText = document.getElementById('adminPeriodLabel').textContent;
+                const exportTime = new Date().toLocaleString('id-ID');
+
+                const aoaData = [
+                    ["LAPORAN CAPAIAN KINERJA PETUGAS - ARSIP TERCECER PENSIUN"],
+                    ["Periode", periodText],
+                    ["Waktu Ekspor", exportTime],
+                    [],
+                    ["No", "Nama Petugas", "Jumlah NIP Diinput"]
+                ];
+
+                adminKinerjaCache.forEach((item, idx) => {
+                    aoaData.push([idx + 1, item.nama, item.jumlah]);
+                });
+
+                aoaData.push(["", "TOTAL KESELURUHAN", adminTotalCache]);
+
+                const dateSuffix = (startDate || endDate)
+                    ? `${startDate || 'awal'}_sd_${endDate || 'akhir'}`
+                    : new Date().toISOString().slice(0, 10);
+
+                if (typeof XLSX !== 'undefined') {
+                    const wb = XLSX.utils.book_new();
+                    const ws = XLSX.utils.aoa_to_sheet(aoaData);
+                    ws['!cols'] = [{ wch: 6 }, { wch: 32 }, { wch: 22 }];
+                    XLSX.utils.book_append_sheet(wb, ws, "Capaian Kinerja");
+                    XLSX.writeFile(wb, `Capaian_Kinerja_${dateSuffix}.xlsx`);
+                    showNotification('Capaian kinerja berhasil diekspor ke Excel!', 'success');
+                } else {
+                    let tableHtml = '<table border="1"><tr><th colspan="3">LAPORAN CAPAIAN KINERJA PETUGAS</th></tr>';
+                    tableHtml += `<tr><td>Periode</td><td colspan="2">${periodText}</td></tr>`;
+                    tableHtml += '<tr><th>No</th><th>Nama Petugas</th><th>Jumlah NIP Diinput</th></tr>';
+                    adminKinerjaCache.forEach((item, idx) => {
+                        tableHtml += `<tr><td>${idx + 1}</td><td>${item.nama}</td><td>${item.jumlah}</td></tr>`;
+                    });
+                    tableHtml += `<tr><td colspan="2"><b>TOTAL KESELURUHAN</b></td><td><b>${adminTotalCache}</b></td></tr></table>`;
+
+                    const blob = new Blob([tableHtml], { type: 'application/vnd.ms-excel' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `Capaian_Kinerja_${dateSuffix}.xls`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                    showNotification('Capaian kinerja berhasil diekspor ke Excel!', 'success');
+                }
+            });
+
+            // ================================================================
+            // LOGIKA LOGIN & FORM PETUGAS
+            // ================================================================
             btnMasuk.addEventListener('click', function() {
                 if (!userDropdown.value) {
                     showNotification('Harap pilih nama Anda terlebih dahulu!', 'error');
@@ -218,40 +651,33 @@
                 currentUser = userDropdown.value;
                 document.getElementById('activeUserDisplay').textContent = currentUser;
                 
-                // Pindah halaman
                 document.getElementById('loginView').classList.add('hidden');
                 document.getElementById('formView').classList.remove('hidden');
                 
+                loadTodayKinerja(currentUser);
                 showNotification(`Selamat bekerja, ${currentUser}!`, 'success');
                 validateNipStatus();
             });
 
             document.getElementById('btnSelesai').addEventListener('click', () => {
                 currentUser = "";
-                userDropdown.value = ""; // Reset pilihan dropdown
-                resetForm();
+                userDropdown.value = ""; 
+                resetForm(true);
                 document.getElementById('formView').classList.add('hidden');
                 document.getElementById('loginView').classList.remove('hidden');
+                loadTotalKinerja();
             });
 
-            document.getElementById('btnLihatData').addEventListener('click', () => {
-                if (typeof google !== 'undefined' && google.script && google.script.run) {
-                    google.script.run.withSuccessHandler(url => window.open(url, '_blank')).getSpreadsheetUrl();
-                } else if (SPREADSHEET_URL !== "") {
-                    window.open(SPREADSHEET_URL, '_blank');
-                } else {
-                    alert("Harap isi SPREADSHEET_URL di dalam kode HTML jika tidak menjalankannya dari dalam Apps Script.");
-                }
-            });
-
-            // --- FUNGSI VALIDASI UI ---
             function setError(id, message) {
                 const el = document.getElementById(id);
                 const inputEl = document.getElementById(id.replace('Error', ''));
                 if (message) {
-                    el.innerText = message; el.classList.remove('hidden'); inputEl.classList.add('border-red-500');
+                    el.innerText = message;
+                    el.classList.remove('hidden');
+                    inputEl.classList.add('border-red-500');
                 } else {
-                    el.classList.add('hidden'); inputEl.classList.remove('border-red-500');
+                    el.classList.add('hidden');
+                    inputEl.classList.remove('border-red-500');
                 }
             }
 
@@ -267,20 +693,22 @@
                     if (type === 'baru' && val.slice(-3) === '000') {
                         setError('nipError', '3 digit terakhir NIP Baru tidak boleh 000.');
                     } else {
-                        setError('nipError', ''); isValid = true;
+                        setError('nipError', '');
+                        isValid = true;
                     }
                 } else if (val.length === 0) {
                     setError('nipError', '');
                 }
 
+                // Buka inputan jika NIP sudah valid (Tanggal selalu terbuka)
                 instansiInput.disabled = !isValid;
+                lantaiInput.disabled = !isValid;
                 rollopackInput.disabled = !isValid;
                 lemariInput.disabled = !isValid;
                 rakInput.disabled = !isValid;
                 btnSimpan.disabled = !isValid;
             }
 
-            // --- EVENT LISTENER INPUT ---
             nipType.addEventListener('change', () => {
                 nipInput.value = '';
                 nipInput.placeholder = nipType.value === 'baru' ? "Contoh: 198001012010011001 (18 Digit)" : "Contoh: 12345678 (8 Digit)";
@@ -316,14 +744,23 @@
                 });
             });
 
+            instansiInput.addEventListener('input', function() {
+                this.value = this.value.replace(/[^a-zA-Z\s]/g, '');
+            });
+
+            tanggalInput.addEventListener('change', () => setError('tanggalError', ''));
+            lantaiInput.addEventListener('change', () => setError('lantaiError', ''));
+
             rollopackInput.addEventListener('input', (e) => {
                 setError('rollopackError', '');
                 if (e.target.value.length === 3) {
                     lemariContainer.classList.remove('hidden');
                 } else {
                     lemariContainer.classList.add('hidden');
-                    lemariInput.value = ''; rakInput.value = '';
-                    setError('lemariError', ''); setError('rakError', '');
+                    lemariInput.value = '';
+                    rakInput.value = '';
+                    setError('lemariError', '');
+                    setError('rakError', '');
                 }
             });
 
@@ -334,12 +771,15 @@
                 const nipVal = nipInput.value;
                 const rollopackVal = rollopackInput.value;
 
+                if (!tanggalInput.value) { setError('tanggalError', 'Wajib memilih tanggal.'); isValid = false; }
                 if (!instansiInput.value.trim()) { setError('instansiError', 'Wajib diisi.'); isValid = false; }
+                if (!lantaiInput.value) { setError('lantaiError', 'Wajib memilih lantai.'); isValid = false; }
                 if (rollopackVal.length !== 3) { setError('rollopackError', 'Wajib 3 digit.'); isValid = false; }
 
                 let lemariVal = '', rakVal = '';
                 if (!lemariContainer.classList.contains('hidden')) {
-                    lemariVal = lemariInput.value; rakVal = rakInput.value;
+                    lemariVal = lemariInput.value;
+                    rakVal = rakInput.value;
                     if (lemariVal.length !== 1) { setError('lemariError', 'Wajib 1 digit.'); isValid = false; }
                     if (rakVal.length !== 1) { setError('rakError', 'Wajib 1 digit.'); isValid = false; }
                 }
@@ -347,9 +787,11 @@
                 if (isValid) {
                     const payload = {
                         petugas: currentUser, 
+                        tanggal: tanggalInput.value,
                         nipType: type, 
                         nip: nipVal, 
                         instansi: instansiInput.value.trim(), 
+                        lantai: lantaiInput.value,
                         rollopack: rollopackVal, 
                         lemari: lemariVal, 
                         rak: rakVal
@@ -358,13 +800,13 @@
                     btnSimpan.innerText = "Menyimpan...";
                     btnSimpan.disabled = true;
 
-                    // Eksekusi dari dalam Apps Script (Jika berjalan di server Google)
                     if (typeof google !== 'undefined' && google.script && google.script.run) {
                         google.script.run
                             .withSuccessHandler(() => { 
                                 showNotification('Berhasil disimpan!', 'success'); 
-                                resetForm(); 
-                                updateTotalKinerjaUI(); // Menambahkan angka secara instan
+                                resetForm(false); 
+                                updateTotalKinerjaUI();
+                                updateTodayKinerjaUI();
                                 btnSimpan.innerText = "Simpan Data"; 
                             })
                             .withFailureHandler((err) => { 
@@ -374,7 +816,6 @@
                             })
                             .simpanDataSpreadsheet(payload);
                     } 
-                    // Eksekusi API External (Jika File HTML dibuka secara lokal)
                     else if (GOOGLE_WEB_APP_URL !== "") {
                         fetch(GOOGLE_WEB_APP_URL, {
                             method: 'POST',
@@ -382,10 +823,11 @@
                         })
                         .then(response => response.json())
                         .then(result => {
-                            if(result.status === 'success') {
-                                showNotification('Berhasil disimpan (Via API)!', 'success');
-                                resetForm();
+                            if (result.status === 'success') {
+                                showNotification('Berhasil disimpan!', 'success');
+                                resetForm(false);
                                 updateTotalKinerjaUI();
+                                updateTodayKinerjaUI();
                             } else {
                                 showNotification('Gagal: ' + result.message, 'error');
                             }
@@ -399,17 +841,22 @@
                             btnSimpan.innerText = "Simpan Data";
                         });
                     } else {
-                        alert("Tidak terhubung ke server. Harap jalankan dari Apps Script atau isi variabel GOOGLE_WEB_APP_URL.");
+                        showNotification('Tidak terhubung ke server. Harap isi variabel GOOGLE_WEB_APP_URL.', 'error');
                         btnSimpan.disabled = false;
                         btnSimpan.innerText = "Simpan Data";
                     }
                 }
             });
 
-            function resetForm() {
+            function resetForm(clearDate = false) {
+                const savedDate = tanggalInput.value;
                 form.reset();
+                if (!clearDate) {
+                    tanggalInput.value = savedDate;
+                }
+                lantaiInput.value = "";
                 lemariContainer.classList.add('hidden');
-                ['nip', 'instansi', 'rollopack', 'lemari', 'rak'].forEach(id => setError(id + 'Error', ''));
+                ['nip', 'tanggal', 'instansi', 'lantai', 'rollopack', 'lemari', 'rak'].forEach(id => setError(id + 'Error', ''));
                 nipInput.placeholder = nipType.value === 'baru' ? "Contoh: 198001012010011001 (18 Digit)" : "Contoh: 12345678 (8 Digit)";
                 validateNipStatus();
             }
@@ -435,7 +882,7 @@
                 notifTimeout = setTimeout(() => notif.classList.add('translate-x-full', 'opacity-0'), 4000);
             }
             
-            // Inisialisasi Kunci Form
+            // Inisialisasi Kunci Form saat pertama kali dimuat
             validateNipStatus();
         });
     </script>
