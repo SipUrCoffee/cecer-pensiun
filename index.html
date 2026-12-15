@@ -8,7 +8,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- SheetJS (XLSX) untuk fitur Ekspor Kinerja ke Excel -->
     <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
         /* Menghilangkan panah spinner pada input angka */
@@ -182,7 +182,7 @@
                         <select id="adminSortOrder" class="w-full p-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white outline-none text-sm cursor-pointer">
                             <option value="nama_asc">Nama Petugas (A - Z)</option>
                             <option value="jumlah_desc">Jumlah NIP Terbanyak</option>
-                            <option value="jumlah_asc">Jumlah NIP Paling Sedikit</option>
+                            <option value="jumlah_asc">Jumlah NIP Terdikit</option>
                         </select>
                     </div>
                 </div>
@@ -193,6 +193,74 @@
                     <button type="button" id="btnResetFilterAdmin" class="bg-white hover:bg-gray-100 text-gray-700 text-sm font-semibold px-4 py-2.5 rounded-lg border border-gray-300 transition-colors">
                         Tampilkan Semua
                     </button>
+                </div>
+            </div>
+
+            <!-- Kartu Podium Top 3 Petugas (Kiri: #2 Perak, Tengah: #1 Emas, Kanan: #3 Perunggu) -->
+            <div id="adminTopThreeSection" class="px-6 pt-6 pb-2">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-sm md:text-base font-bold text-gray-800 uppercase tracking-wide flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-amber-500" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M5 3h14v2h3v4c0 2.76-2.24 5-5 5h-.34A6.01 6.01 0 0113 16.92V19h4v2H7v-2h4v-2.08A6.01 6.01 0 017.34 14H7c-2.76 0-5-2.24-5-5V5h3V3zm0 4H4v2c0 1.65 1.35 3 3 3h.05A5.98 5.98 0 016 8.5V7H5zm14 0h-1v1.5c0 1.29-.41 2.49-1.05 3.5H17c1.65 0 3-1.35 3-3V7h-1z"/>
+                        </svg>
+                        Peringkat 3 Petugas Teratas
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+                    <!-- Peringkat #2 (Sebelah Kiri - Trofi Perak) -->
+                    <div class="order-2 sm:order-1 bg-gradient-to-b from-slate-50 to-slate-100 border-2 border-slate-300 rounded-xl p-4 text-center shadow-sm transition-transform hover:-translate-y-0.5">
+                        <div class="relative inline-flex flex-col items-center justify-center mb-2">
+                            <div class="w-12 h-12 rounded-full bg-slate-200 border border-slate-300 flex items-center justify-center shadow-inner">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-slate-500" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M5 3h14v2h3v4c0 2.76-2.24 5-5 5h-.34A6.01 6.01 0 0113 16.92V19h4v2H7v-2h4v-2.08A6.01 6.01 0 017.34 14H7c-2.76 0-5-2.24-5-5V5h3V3zm0 4H4v2c0 1.65 1.35 3 3 3h.05A5.98 5.98 0 016 8.5V7H5zm14 0h-1v1.5c0 1.29-.41 2.49-1.05 3.5H17c1.65 0 3-1.35 3-3V7h-1z"/>
+                                </svg>
+                            </div>
+                            <span class="mt-1.5 inline-block px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-slate-600 text-white tracking-wider shadow-sm">
+                                #2
+                            </span>
+                        </div>
+                        <p id="top2Name" class="text-xs md:text-sm font-bold text-gray-800 line-clamp-2 min-h-[2.25rem] flex items-center justify-center">-</p>
+                        <div class="mt-2 pt-2 border-t border-slate-200">
+                            <span id="top2Count" class="text-base md:text-lg font-extrabold text-slate-700">0 NIP</span>
+                        </div>
+                    </div>
+
+                    <!-- Peringkat #1 (Tengah - Trofi Emas) -->
+                    <div class="order-1 sm:order-2 bg-gradient-to-b from-amber-50 via-yellow-50 to-amber-100 border-2 border-amber-400 rounded-xl p-5 text-center shadow-md transition-transform hover:-translate-y-0.5">
+                        <div class="relative inline-flex flex-col items-center justify-center mb-2.5">
+                            <div class="w-14 h-14 rounded-full bg-amber-200/80 border-2 border-amber-400 flex items-center justify-center shadow-inner">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-amber-500" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M5 3h14v2h3v4c0 2.76-2.24 5-5 5h-.34A6.01 6.01 0 0113 16.92V19h4v2H7v-2h4v-2.08A6.01 6.01 0 017.34 14H7c-2.76 0-5-2.24-5-5V5h3V3zm0 4H4v2c0 1.65 1.35 3 3 3h.05A5.98 5.98 0 016 8.5V7H5zm14 0h-1v1.5c0 1.29-.41 2.49-1.05 3.5H17c1.65 0 3-1.35 3-3V7h-1z"/>
+                                </svg>
+                            </div>
+                            <span class="mt-1.5 inline-block px-3 py-0.5 text-xs font-extrabold rounded-full bg-amber-500 text-white tracking-wider shadow-sm">
+                                #1
+                            </span>
+                        </div>
+                        <p id="top1Name" class="text-sm md:text-base font-bold text-gray-900 line-clamp-2 min-h-[2.5rem] flex items-center justify-center">-</p>
+                        <div class="mt-2.5 pt-2.5 border-t border-amber-300/70">
+                            <span id="top1Count" class="text-lg md:text-xl font-extrabold text-amber-700">0 NIP</span>
+                        </div>
+                    </div>
+
+                    <!-- Peringkat #3 (Sebelah Kanan - Trofi Perunggu) -->
+                    <div class="order-3 bg-gradient-to-b from-orange-50 to-amber-50/80 border-2 border-orange-300 rounded-xl p-4 text-center shadow-sm transition-transform hover:-translate-y-0.5">
+                        <div class="relative inline-flex flex-col items-center justify-center mb-2">
+                            <div class="w-12 h-12 rounded-full bg-orange-200/80 border border-orange-300 flex items-center justify-center shadow-inner">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-orange-600" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M5 3h14v2h3v4c0 2.76-2.24 5-5 5h-.34A6.01 6.01 0 0113 16.92V19h4v2H7v-2h4v-2.08A6.01 6.01 0 017.34 14H7c-2.76 0-5-2.24-5-5V5h3V3zm0 4H4v2c0 1.65 1.35 3 3 3h.05A5.98 5.98 0 016 8.5V7H5zm14 0h-1v1.5c0 1.29-.41 2.49-1.05 3.5H17c1.65 0 3-1.35 3-3V7h-1z"/>
+                                </svg>
+                            </div>
+                            <span class="mt-1.5 inline-block px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-orange-700 text-white tracking-wider shadow-sm">
+                                #3
+                            </span>
+                        </div>
+                        <p id="top3Name" class="text-xs md:text-sm font-bold text-gray-800 line-clamp-2 min-h-[2.25rem] flex items-center justify-center">-</p>
+                        <div class="mt-2 pt-2 border-t border-orange-200">
+                            <span id="top3Count" class="text-base md:text-lg font-extrabold text-orange-800">0 NIP</span>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -619,6 +687,29 @@
                 return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
             }
 
+            // Mengisi kartu podium Top 3 petugas dengan jumlah input NIP terbanyak
+            function renderAdminTopThree(rekapList) {
+                const ranked = Array.isArray(rekapList)
+                    ? [...rekapList].sort((a, b) => (b.jumlah - a.jumlah) || a.nama.localeCompare(b.nama, 'id'))
+                    : [];
+
+                const slots = [
+                    { item: ranked[0], nameEl: document.getElementById('top1Name'), countEl: document.getElementById('top1Count') },
+                    { item: ranked[1], nameEl: document.getElementById('top2Name'), countEl: document.getElementById('top2Count') },
+                    { item: ranked[2], nameEl: document.getElementById('top3Name'), countEl: document.getElementById('top3Count') }
+                ];
+
+                slots.forEach(slot => {
+                    if (slot.item) {
+                        slot.nameEl.textContent = slot.item.nama;
+                        slot.countEl.textContent = `${slot.item.jumlah} NIP`;
+                    } else {
+                        slot.nameEl.textContent = "-";
+                        slot.countEl.textContent = "0 NIP";
+                    }
+                });
+            }
+
             // Mengurutkan dan merender tabel kinerja Admin sesuai pilihan sortir aktif
             function renderAdminTable(rekapList, totalAll) {
                 const tbody = document.getElementById('adminKinerjaBody');
@@ -627,50 +718,48 @@
                 const sortMode = adminSortOrder.value;
 
                 rawAdminRekapCache = Array.isArray(rekapList) ? [...rekapList] : [];
+                renderAdminTopThree(rawAdminRekapCache);
                 const sortedList = [...rawAdminRekapCache];
 
                 if (sortMode === 'jumlah_desc') {
                     sortedList.sort((a, b) => (b.jumlah - a.jumlah) || a.nama.localeCompare(b.nama, 'id'));
-                    sortLabel.textContent = "Jumlah NIP Terbanyak";
+                    sortLabel.textContent = 'Jumlah NIP Terbanyak';
                 } else if (sortMode === 'jumlah_asc') {
                     sortedList.sort((a, b) => (a.jumlah - b.jumlah) || a.nama.localeCompare(b.nama, 'id'));
-                    sortLabel.textContent = "Jumlah NIP Paling Sedikit";
+                    sortLabel.textContent = 'Jumlah NIP Terdikit';
                 } else {
                     sortedList.sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
-                    sortLabel.textContent = "Nama Petugas (A - Z)";
+                    sortLabel.textContent = 'Nama Petugas (A - Z)';
                 }
 
-                // Simpan data yang telah difilter & disortir agar sinkron dengan Ekspor Excel
                 adminKinerjaCache = sortedList;
-                adminTotalCache = totalAll;
-
+                adminTotalCache = totalAll || 0;
                 tbody.innerHTML = "";
+
                 if (sortedList.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="3" class="px-4 py-6 text-center text-gray-500">Tidak ada data ditemukan.</td></tr>';
-                    totalEl.textContent = "0 NIP";
-                    return;
+                    tbody.innerHTML = '<tr><td colspan="3" class="px-4 py-6 text-center text-gray-500">Tidak ada data kinerja pada filter yang dipilih.</td></tr>';
+                } else {
+                    sortedList.forEach((item, idx) => {
+                        const tr = document.createElement('tr');
+                        tr.className = "hover:bg-gray-50 transition-colors";
+                        tr.innerHTML = `
+                            <td class="px-4 py-3 text-gray-500 font-medium">${idx + 1}</td>
+                            <td class="px-4 py-3 font-semibold text-gray-800">${item.nama}</td>
+                            <td class="px-4 py-3 text-right font-bold text-blue-700">${item.jumlah} NIP</td>
+                        `;
+                        tbody.appendChild(tr);
+                    });
                 }
-
-                sortedList.forEach((item, index) => {
-                    const tr = document.createElement('tr');
-                    tr.className = "hover:bg-gray-50 transition-colors";
-                    tr.innerHTML = `
-                        <td class="px-4 py-3 whitespace-nowrap text-gray-600">${index + 1}</td>
-                        <td class="px-4 py-3 whitespace-nowrap font-medium text-gray-900">${item.nama}</td>
-                        <td class="px-4 py-3 whitespace-nowrap text-right font-semibold text-blue-700">${item.jumlah} NIP</td>
-                    `;
-                    tbody.appendChild(tr);
-                });
-
-                totalEl.textContent = `${totalAll} NIP`;
+                totalEl.textContent = `${adminTotalCache} NIP`;
             }
 
-            // Perbarui urutan tabel secara langsung saat dropdown sortir diubah
+            // Langsung urutkan ulang tabel saat dropdown Urutkan Data diubah
             adminSortOrder.addEventListener('change', () => {
                 renderAdminTable(rawAdminRekapCache, adminTotalCache);
             });
 
-            function loadAdminKinerja(startDate, endDate, filterPetugas) {
+            // Memuat data rekap kinerja petugas dari Google Apps Script
+            function loadAdminKinerja(startDate, endDate, petugasFilter) {
                 const tbody = document.getElementById('adminKinerjaBody');
                 const periodLabel = document.getElementById('adminPeriodLabel');
                 const petugasLabel = document.getElementById('adminPetugasLabel');
@@ -686,84 +775,54 @@
                     periodLabel.textContent = "Semua Waktu";
                 }
 
-                petugasLabel.textContent = filterPetugas ? filterPetugas : "Semua Petugas";
+                petugasLabel.textContent = petugasFilter ? petugasFilter : "Semua Petugas";
 
-                // Menyaring hasil rekap agar selalu hanya menampilkan 8 petugas khusus Admin
-                const applyAdminWhitelist = (rawRekap) => {
-                    const targetNames = filterPetugas
-                        ? ADMIN_ALLOWED_PETUGAS.filter(n => n === filterPetugas)
-                        : ADMIN_ALLOWED_PETUGAS;
-
-                    const rawMap = {};
-                    (rawRekap || []).forEach(item => {
-                        if (item && item.nama) {
-                            rawMap[String(item.nama).trim().toUpperCase()] = Number(item.jumlah) || 0;
+                const handleSuccess = (res) => {
+                    if (res && res.status === 'success') {
+                        if (Array.isArray(res.petugasList) && res.petugasList.length > 0) {
+                            renderPetugasDropdowns(res.petugasList);
                         }
-                    });
-
-                    const filteredRekap = targetNames.map(nama => ({
-                        nama: nama,
-                        jumlah: rawMap[nama.toUpperCase()] || 0
-                    }));
-                    const filteredTotal = filteredRekap.reduce((sum, item) => sum + item.jumlah, 0);
-                    renderAdminTable(filteredRekap, filteredTotal);
+                        renderAdminTable(res.rekap, res.total);
+                    } else {
+                        tbody.innerHTML = `<tr><td colspan="3" class="px-4 py-6 text-center text-red-500">Gagal memuat data: ${(res && res.message) || 'Terjadi kesalahan'}</td></tr>`;
+                    }
                 };
 
                 if (typeof google !== 'undefined' && google.script && google.script.run) {
                     google.script.run
-                        .withSuccessHandler((res) => {
-                            if (Array.isArray(res.petugasList) && res.petugasList.length > 0) {
-                                renderPetugasDropdowns(res.petugasList);
-                            } else {
-                                renderAdminFilterPetugasDropdown();
-                            }
-                            applyAdminWhitelist(res.rekap);
-                        })
+                        .withSuccessHandler(handleSuccess)
                         .withFailureHandler((err) => {
-                            tbody.innerHTML = '<tr><td colspan="3" class="px-4 py-6 text-center text-red-500">Gagal memuat data kinerja.</td></tr>';
-                            showNotification('Gagal memuat data: ' + err, 'error');
+                            tbody.innerHTML = `<tr><td colspan="3" class="px-4 py-6 text-center text-red-500">Gagal menghubungi server: ${err}</td></tr>`;
                         })
-                        .getRekapKinerja(startDate, endDate, filterPetugas);
+                        .getRekapKinerja(startDate, endDate, petugasFilter);
                 } else if (GOOGLE_WEB_APP_URL !== "") {
-                    const params = new URLSearchParams({
-                        action: 'getRekapKinerja',
-                        startDate: startDate || '',
-                        endDate: endDate || '',
-                        petugas: filterPetugas || ''
-                    });
-                    fetch(`${GOOGLE_WEB_APP_URL}?${params.toString()}`)
-                        .then(res => res.json())
-                        .then(data => {
-                            if (data.status === 'success') {
-                                if (Array.isArray(data.petugasList) && data.petugasList.length > 0) {
-                                    renderPetugasDropdowns(data.petugasList);
-                                } else {
-                                    renderAdminFilterPetugasDropdown();
-                                }
-                                applyAdminWhitelist(data.rekap);
-                            } else {
-                                tbody.innerHTML = '<tr><td colspan="3" class="px-4 py-6 text-center text-red-500">Gagal memuat data kinerja.</td></tr>';
-                            }
-                        })
+                    const url = `${GOOGLE_WEB_APP_URL}?action=getRekapKinerja&startDate=${encodeURIComponent(startDate)}&endDate=${encodeURIComponent(endDate)}&petugas=${encodeURIComponent(petugasFilter)}`;
+                    fetch(url)
+                        .then(r => r.json())
+                        .then(handleSuccess)
                         .catch(() => {
-                            tbody.innerHTML = '<tr><td colspan="3" class="px-4 py-6 text-center text-red-500">Gagal menghubungi server.</td></tr>';
+                            tbody.innerHTML = '<tr><td colspan="3" class="px-4 py-6 text-center text-red-500">Gagal memuat data dari server.</td></tr>';
                         });
                 } else {
-                    renderAdminFilterPetugasDropdown();
-                    applyAdminWhitelist([]);
+                    // Simulasi lokal bila GOOGLE_WEB_APP_URL belum diisi
+                    const filteredSim = petugasFilter
+                        ? ADMIN_ALLOWED_PETUGAS.filter(n => n === petugasFilter)
+                        : ADMIN_ALLOWED_PETUGAS;
+                    const simRekap = filteredSim.map(nama => ({ nama, jumlah: 0 }));
+                    renderAdminTable(simRekap, 0);
                 }
             }
 
             document.getElementById('btnFilterAdmin').addEventListener('click', () => {
-                const startDate = document.getElementById('adminStartDate').value;
-                const endDate = document.getElementById('adminEndDate').value;
-                const filterPetugas = adminFilterPetugas.value;
+                const startVal = document.getElementById('adminStartDate').value;
+                const endVal = document.getElementById('adminEndDate').value;
+                const petugasVal = adminFilterPetugas.value;
 
-                if (startDate && endDate && startDate > endDate) {
-                    showNotification('Tanggal Mulai tidak boleh melebihi Tanggal Akhir!', 'error');
+                if (startVal && endVal && startVal > endVal) {
+                    showNotification('Tanggal Mulai tidak boleh lebih besar dari Tanggal Akhir!', 'error');
                     return;
                 }
-                loadAdminKinerja(startDate, endDate, filterPetugas);
+                loadAdminKinerja(startVal, endVal, petugasVal);
             });
 
             document.getElementById('btnResetFilterAdmin').addEventListener('click', () => {
@@ -774,20 +833,74 @@
                 loadAdminKinerja("", "", "");
             });
 
+            // Ekspor Capaian Kinerja ke Excel (.xlsx) mengikuti filter & sortir aktif
+            document.getElementById('btnEksporKinerja').addEventListener('click', () => {
+                if (!adminKinerjaCache || adminKinerjaCache.length === 0) {
+                    showNotification('Tidak ada data kinerja untuk diekspor.', 'error');
+                    return;
+                }
+
+                if (typeof XLSX === 'undefined') {
+                    showNotification('Pustaka Excel belum termuat. Periksa koneksi internet Anda.', 'error');
+                    return;
+                }
+
+                const periodText = document.getElementById('adminPeriodLabel').textContent;
+                const petugasText = document.getElementById('adminPetugasLabel').textContent;
+                const sortText = document.getElementById('adminSortLabel').textContent;
+
+                const wsData = [
+                    ["LAPORAN CAPAIAN KINERJA PETUGAS - ARSIP TERCECER PENSIUN"],
+                    [`Periode : ${periodText}`],
+                    [`Filter Petugas : ${petugasText}`],
+                    [`Urutan Data : ${sortText}`],
+                    [],
+                    ["No", "Nama Petugas", "Jumlah NIP Diinput"]
+                ];
+
+                adminKinerjaCache.forEach((item, index) => {
+                    wsData.push([index + 1, item.nama, item.jumlah]);
+                });
+
+                wsData.push([]);
+                wsData.push(["", "Total Keseluruhan", adminTotalCache]);
+
+                const wb = XLSX.utils.book_new();
+                const ws = XLSX.utils.aoa_to_sheet(wsData);
+
+                ws['!cols'] = [
+                    { wch: 6 },
+                    { wch: 35 },
+                    { wch: 24 }
+                ];
+
+                XLSX.utils.book_append_sheet(wb, ws, "Capaian Kinerja");
+
+                const startVal = document.getElementById('adminStartDate').value;
+                const endVal = document.getElementById('adminEndDate').value;
+                const petugasVal = adminFilterPetugas.value;
+                const dateSuffix = (startVal || endVal) ? `_${startVal || 'awal'}_sd_${endVal || 'akhir'}` : "_semua_periode";
+                const petugasSuffix = petugasVal ? `_${petugasVal.replace(/\s+/g, '_')}` : "";
+                const sortSuffix = `_${adminSortOrder.value}`;
+                const fileName = `Capaian_Kinerja_Petugas${petugasSuffix}${dateSuffix}${sortSuffix}.xlsx`;
+
+                XLSX.writeFile(wb, fileName);
+                showNotification('Laporan kinerja berhasil diekspor ke Excel!', 'success');
+            });
+
             // ================================================================
-            // MODAL TAMBAH NAMA PETUGAS (ADMIN)
+            // MODAL TAMBAH NAMA PETUGAS (KHUSUS ADMIN)
             // ================================================================
             const addPetugasModal = document.getElementById('addPetugasModal');
-            const newPetugasInput = document.getElementById('newPetugasName');
+            const newPetugasNameInput = document.getElementById('newPetugasName');
             const addPetugasError = document.getElementById('addPetugasError');
             const btnSaveAddPetugas = document.getElementById('btnSaveAddPetugas');
 
             function openAddPetugasModal() {
-                newPetugasInput.value = "";
+                newPetugasNameInput.value = "";
                 addPetugasError.classList.add('hidden');
-                newPetugasInput.classList.remove('border-red-500');
                 addPetugasModal.classList.remove('hidden');
-                newPetugasInput.focus();
+                newPetugasNameInput.focus();
             }
 
             function closeAddPetugasModal() {
@@ -795,174 +908,100 @@
             }
 
             document.getElementById('btnOpenAddPetugas').addEventListener('click', openAddPetugasModal);
-            document.getElementById('btnCancelAddPetugas').addEventListener('click', closeAddPetugasModal);
             document.getElementById('btnCloseModalX').addEventListener('click', closeAddPetugasModal);
+            document.getElementById('btnCancelAddPetugas').addEventListener('click', closeAddPetugasModal);
 
-            newPetugasInput.addEventListener('input', function() {
-                this.value = this.value.replace(/[^a-zA-Z\s.,'-]/g, '');
-                addPetugasError.classList.add('hidden');
-                this.classList.remove('border-red-500');
+            addPetugasModal.addEventListener('click', (e) => {
+                if (e.target === addPetugasModal) {
+                    closeAddPetugasModal();
+                }
             });
 
-            function handleSavePetugas() {
-                const cleanName = newPetugasInput.value.trim().replace(/\s+/g, ' ');
-                if (!cleanName) {
+            function handleSaveNewPetugas() {
+                const rawName = newPetugasNameInput.value.trim().replace(/\s+/g, " ");
+                if (!rawName) {
                     addPetugasError.textContent = "Nama petugas tidak boleh kosong.";
                     addPetugasError.classList.remove('hidden');
-                    newPetugasInput.classList.add('border-red-500');
                     return;
                 }
 
-                const isDuplicate = daftarPetugasList.some(
-                    existing => existing.toLowerCase() === cleanName.toLowerCase()
-                );
+                const isDuplicate = daftarPetugasList.some(n => n.toLowerCase() === rawName.toLowerCase());
                 if (isDuplicate) {
-                    addPetugasError.textContent = `Nama petugas '${cleanName}' sudah terdaftar.`;
+                    addPetugasError.textContent = `Nama petugas "${rawName}" sudah terdaftar.`;
                     addPetugasError.classList.remove('hidden');
-                    newPetugasInput.classList.add('border-red-500');
                     return;
                 }
 
-                btnSaveAddPetugas.textContent = "Menyimpan...";
+                addPetugasError.classList.add('hidden');
                 btnSaveAddPetugas.disabled = true;
+                btnSaveAddPetugas.textContent = "Menyimpan...";
 
-                const onSuccessAdd = (updatedList, message) => {
-                    renderPetugasDropdowns(updatedList);
-                    closeAddPetugasModal();
-                    showNotification(message || `Petugas '${cleanName}' berhasil ditambahkan!`, 'success');
-                    loadAdminKinerja(
-                        document.getElementById('adminStartDate').value,
-                        document.getElementById('adminEndDate').value,
-                        adminFilterPetugas.value
-                    );
+                const onAddSuccess = (res) => {
+                    btnSaveAddPetugas.disabled = false;
+                    btnSaveAddPetugas.textContent = "Simpan Petugas";
+
+                    if (res && res.status === 'success') {
+                        if (Array.isArray(res.petugasList)) {
+                            renderPetugasDropdowns(res.petugasList);
+                        } else {
+                            renderPetugasDropdowns([...daftarPetugasList, rawName]);
+                        }
+                        closeAddPetugasModal();
+                        showNotification(res.message || `Petugas "${rawName}" berhasil ditambahkan!`, 'success');
+                        loadAdminKinerja(
+                            document.getElementById('adminStartDate').value,
+                            document.getElementById('adminEndDate').value,
+                            adminFilterPetugas.value
+                        );
+                    } else {
+                        addPetugasError.textContent = (res && res.message) || "Gagal menambahkan petugas.";
+                        addPetugasError.classList.remove('hidden');
+                    }
                 };
 
                 if (typeof google !== 'undefined' && google.script && google.script.run) {
                     google.script.run
-                        .withSuccessHandler((res) => {
-                            btnSaveAddPetugas.textContent = "Simpan Petugas";
-                            btnSaveAddPetugas.disabled = false;
-                            if (res && res.status === 'success') {
-                                onSuccessAdd(res.petugasList || [...daftarPetugasList, cleanName], res.message);
-                            } else {
-                                addPetugasError.textContent = (res && res.message) || "Gagal menambahkan petugas.";
-                                addPetugasError.classList.remove('hidden');
-                            }
-                        })
+                        .withSuccessHandler(onAddSuccess)
                         .withFailureHandler((err) => {
-                            btnSaveAddPetugas.textContent = "Simpan Petugas";
                             btnSaveAddPetugas.disabled = false;
-                            showNotification('Gagal menyimpan: ' + err, 'error');
+                            btnSaveAddPetugas.textContent = "Simpan Petugas";
+                            addPetugasError.textContent = "Gagal menghubungi server: " + err;
+                            addPetugasError.classList.remove('hidden');
                         })
-                        .addPetugas(cleanName);
+                        .addPetugas(rawName);
                 } else if (GOOGLE_WEB_APP_URL !== "") {
                     fetch(GOOGLE_WEB_APP_URL, {
                         method: 'POST',
-                        body: JSON.stringify({ action: 'addPetugas', nama: cleanName })
+                        body: JSON.stringify({ action: 'addPetugas', nama: rawName })
                     })
-                    .then(res => res.json())
-                    .then(result => {
-                        if (result.status === 'success') {
-                            onSuccessAdd(result.petugasList || [...daftarPetugasList, cleanName], result.message);
-                        } else {
-                            addPetugasError.textContent = result.message || "Gagal menambahkan petugas.";
-                            addPetugasError.classList.remove('hidden');
-                        }
-                    })
+                    .then(r => r.json())
+                    .then(onAddSuccess)
                     .catch(() => {
-                        showNotification('Gagal menghubungi server.', 'error');
-                    })
-                    .finally(() => {
-                        btnSaveAddPetugas.textContent = "Simpan Petugas";
                         btnSaveAddPetugas.disabled = false;
+                        btnSaveAddPetugas.textContent = "Simpan Petugas";
+                        addPetugasError.textContent = "Gagal menghubungi server.";
+                        addPetugasError.classList.remove('hidden');
                     });
                 } else {
-                    // Mode Lokal tanpa koneksi backend
-                    btnSaveAddPetugas.textContent = "Simpan Petugas";
+                    // Simulasi lokal
                     btnSaveAddPetugas.disabled = false;
-                    onSuccessAdd([...daftarPetugasList, cleanName], `Petugas '${cleanName}' ditambahkan (Mode Lokal).`);
+                    btnSaveAddPetugas.textContent = "Simpan Petugas";
+                    renderPetugasDropdowns([...daftarPetugasList, rawName]);
+                    closeAddPetugasModal();
+                    showNotification(`Petugas "${rawName}" ditambahkan (Mode Lokal)!`, 'success');
                 }
             }
 
-            btnSaveAddPetugas.addEventListener('click', handleSavePetugas);
-            newPetugasInput.addEventListener('keydown', (e) => {
+            btnSaveAddPetugas.addEventListener('click', handleSaveNewPetugas);
+            newPetugasNameInput.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') {
                     e.preventDefault();
-                    handleSavePetugas();
-                } else if (e.key === 'Escape') {
-                    closeAddPetugasModal();
-                }
-            });
-
-            // --- FUNGSI EKSPOR KINERJA KE EXCEL (MENGIKUTI FILTER & SORTIR AKTIF) ---
-            document.getElementById('btnEksporKinerja').addEventListener('click', () => {
-                if (!adminKinerjaCache || adminKinerjaCache.length === 0) {
-                    showNotification('Tidak ada data kinerja untuk diekspor.', 'error');
-                    return;
-                }
-
-                const startDate = document.getElementById('adminStartDate').value;
-                const endDate = document.getElementById('adminEndDate').value;
-                const periodText = document.getElementById('adminPeriodLabel').textContent;
-                const petugasText = document.getElementById('adminPetugasLabel').textContent;
-                const sortText = document.getElementById('adminSortLabel').textContent;
-                const exportTime = new Date().toLocaleString('id-ID');
-
-                const aoaData = [
-                    ["LAPORAN CAPAIAN KINERJA PETUGAS - ARSIP TERCECER PENSIUN"],
-                    ["Periode", periodText],
-                    ["Filter Petugas", petugasText],
-                    ["Urutan Data", sortText],
-                    ["Waktu Ekspor", exportTime],
-                    [],
-                    ["No", "Nama Petugas", "Jumlah NIP Diinput"]
-                ];
-
-                // Menggunakan adminKinerjaCache yang sudah terfilter dan tersortir sama persis dengan tabel
-                adminKinerjaCache.forEach((item, idx) => {
-                    aoaData.push([idx + 1, item.nama, item.jumlah]);
-                });
-
-                aoaData.push(["", "TOTAL KESELURUHAN", adminTotalCache]);
-
-                const dateSuffix = (startDate || endDate)
-                    ? `${startDate || 'awal'}_sd_${endDate || 'akhir'}`
-                    : new Date().toISOString().slice(0, 10);
-
-                if (typeof XLSX !== 'undefined') {
-                    const wb = XLSX.utils.book_new();
-                    const ws = XLSX.utils.aoa_to_sheet(aoaData);
-                    ws['!cols'] = [{ wch: 6 }, { wch: 32 }, { wch: 24 }];
-                    XLSX.utils.book_append_sheet(wb, ws, "Capaian Kinerja");
-                    XLSX.writeFile(wb, `Capaian_Kinerja_${dateSuffix}.xlsx`);
-                    showNotification('Capaian kinerja berhasil diekspor ke Excel!', 'success');
-                } else {
-                    let tableHtml = '<table border="1"><tr><th colspan="3">LAPORAN CAPAIAN KINERJA PETUGAS</th></tr>';
-                    tableHtml += `<tr><td>Periode</td><td colspan="2">${periodText}</td></tr>`;
-                    tableHtml += `<tr><td>Filter Petugas</td><td colspan="2">${petugasText}</td></tr>`;
-                    tableHtml += `<tr><td>Urutan Data</td><td colspan="2">${sortText}</td></tr>`;
-                    tableHtml += `<tr><td>Waktu Ekspor</td><td colspan="2">${exportTime}</td></tr>`;
-                    tableHtml += '<tr><th>No</th><th>Nama Petugas</th><th>Jumlah NIP Diinput</th></tr>';
-                    adminKinerjaCache.forEach((item, idx) => {
-                        tableHtml += `<tr><td>${idx + 1}</td><td>${item.nama}</td><td>${item.jumlah}</td></tr>`;
-                    });
-                    tableHtml += `<tr><td colspan="2"><b>TOTAL KESELURUHAN</b></td><td><b>${adminTotalCache}</b></td></tr></table>`;
-
-                    const blob = new Blob([tableHtml], { type: 'application/vnd.ms-excel' });
-                    const url = URL.createObjectURL(blob);
-                    const a = document.createElement('a');
-                    a.href = url;
-                    a.download = `Capaian_Kinerja_${dateSuffix}.xls`;
-                    document.body.appendChild(a);
-                    a.click();
-                    document.body.removeChild(a);
-                    URL.revokeObjectURL(url);
-                    showNotification('Capaian kinerja berhasil diekspor ke Excel!', 'success');
+                    handleSaveNewPetugas();
                 }
             });
 
             // ================================================================
-            // LOGIKA LOGIN & FORM PETUGAS
+            // LOGIKA LOGIN & FORM PENGISIAN PETUGAS
             // ================================================================
             btnMasuk.addEventListener('click', function() {
                 if (!userDropdown.value) {
@@ -976,23 +1015,25 @@
                 document.getElementById('loginView').classList.add('hidden');
                 document.getElementById('formView').classList.remove('hidden');
                 
-                loadTodayKinerja(currentUser);
                 showNotification(`Selamat bekerja, ${currentUser}!`, 'success');
+                loadTodayKinerja(currentUser);
                 validateNipStatus();
             });
 
             document.getElementById('btnSelesai').addEventListener('click', () => {
                 currentUser = "";
                 userDropdown.value = ""; 
-                resetForm(true);
+                resetForm();
                 document.getElementById('formView').classList.add('hidden');
                 document.getElementById('loginView').classList.remove('hidden');
                 loadTotalKinerja();
             });
 
+            // --- FUNGSI VALIDASI UI ---
             function setError(id, message) {
                 const el = document.getElementById(id);
                 const inputEl = document.getElementById(id.replace('Error', ''));
+                if (!el || !inputEl) return;
                 if (message) {
                     el.innerText = message;
                     el.classList.remove('hidden');
@@ -1022,7 +1063,7 @@
                     setError('nipError', '');
                 }
 
-                // Buka inputan jika NIP sudah valid (Tanggal selalu terbuka)
+                // Kolom Tanggal selalu terbuka, kolom lainnya mengikuti status validitas NIP
                 instansiInput.disabled = !isValid;
                 lantaiInput.disabled = !isValid;
                 rollopackInput.disabled = !isValid;
@@ -1031,6 +1072,7 @@
                 btnSimpan.disabled = !isValid;
             }
 
+            // --- EVENT LISTENER INPUT ---
             nipType.addEventListener('change', () => {
                 nipInput.value = '';
                 nipInput.placeholder = nipType.value === 'baru' ? "Contoh: 198001012010011001 (18 Digit)" : "Contoh: 12345678 (8 Digit)";
@@ -1052,6 +1094,7 @@
                 }
             });
 
+            // Filter NIP khusus angka
             nipInput.addEventListener('input', function() {
                 let val = this.value.replace(/[^0-9]/g, '');
                 const max = nipType.value === 'baru' ? 18 : 8;
@@ -1060,12 +1103,14 @@
                 validateNipStatus();
             });
 
+            // Filter Rollopack, Lemari, dan Rak khusus angka
             ['rollopack', 'lemari', 'rak'].forEach(id => {
                 document.getElementById(id).addEventListener('input', function() {
                     this.value = this.value.replace(/[^0-9]/g, '');
                 });
             });
 
+            // Filter Instansi khusus alfabet & spasi
             instansiInput.addEventListener('input', function() {
                 this.value = this.value.replace(/[^a-zA-Z\s]/g, '');
             });
@@ -1089,33 +1134,68 @@
             // --- FUNGSI SIMPAN DATA KE SPREADSHEET ---
             btnSimpan.addEventListener('click', () => {
                 let isValid = true;
+                const tanggalVal = tanggalInput.value;
                 const type = nipType.value;
                 const nipVal = nipInput.value;
+                const lantaiVal = lantaiInput.value;
                 const rollopackVal = rollopackInput.value;
 
-                if (!tanggalInput.value) { setError('tanggalError', 'Wajib memilih tanggal.'); isValid = false; }
-                if (!instansiInput.value.trim()) { setError('instansiError', 'Wajib diisi.'); isValid = false; }
-                if (!lantaiInput.value) { setError('lantaiError', 'Wajib memilih lantai.'); isValid = false; }
-                if (rollopackVal.length !== 3) { setError('rollopackError', 'Wajib 3 digit.'); isValid = false; }
+                if (!tanggalVal) {
+                    setError('tanggalError', 'Tanggal penginputan wajib dipilih.');
+                    isValid = false;
+                } else {
+                    setError('tanggalError', '');
+                }
+
+                if (!instansiInput.value.trim()) {
+                    setError('instansiError', 'Instansi wajib diisi.');
+                    isValid = false;
+                } else {
+                    setError('instansiError', '');
+                }
+
+                if (!lantaiVal) {
+                    setError('lantaiError', 'Lantai wajib dipilih.');
+                    isValid = false;
+                } else {
+                    setError('lantaiError', '');
+                }
+
+                if (rollopackVal.length !== 3) {
+                    setError('rollopackError', 'Rollopack wajib 3 digit.');
+                    isValid = false;
+                } else {
+                    setError('rollopackError', '');
+                }
 
                 let lemariVal = '', rakVal = '';
                 if (!lemariContainer.classList.contains('hidden')) {
                     lemariVal = lemariInput.value;
                     rakVal = rakInput.value;
-                    if (lemariVal.length !== 1) { setError('lemariError', 'Wajib 1 digit.'); isValid = false; }
-                    if (rakVal.length !== 1) { setError('rakError', 'Wajib 1 digit.'); isValid = false; }
+                    if (lemariVal.length !== 1) {
+                        setError('lemariError', 'Wajib 1 digit.');
+                        isValid = false;
+                    } else {
+                        setError('lemariError', '');
+                    }
+                    if (rakVal.length !== 1) {
+                        setError('rakError', 'Wajib 1 digit.');
+                        isValid = false;
+                    } else {
+                        setError('rakError', '');
+                    }
                 }
 
                 if (isValid) {
                     const payload = {
-                        petugas: currentUser, 
-                        tanggal: tanggalInput.value,
-                        nipType: type, 
-                        nip: nipVal, 
-                        instansi: instansiInput.value.trim(), 
-                        lantai: lantaiInput.value,
-                        rollopack: rollopackVal, 
-                        lemari: lemariVal, 
+                        tanggal: tanggalVal,
+                        petugas: currentUser,
+                        nipType: type,
+                        nip: nipVal,
+                        instansi: instansiInput.value.trim(),
+                        lantai: lantaiVal,
+                        rollopack: rollopackVal,
+                        lemari: lemariVal,
                         rak: rakVal
                     };
 
@@ -1124,21 +1204,20 @@
 
                     if (typeof google !== 'undefined' && google.script && google.script.run) {
                         google.script.run
-                            .withSuccessHandler(() => { 
-                                showNotification('Berhasil disimpan!', 'success'); 
-                                resetForm(false); 
+                            .withSuccessHandler(() => {
+                                showNotification('Berhasil disimpan!', 'success');
+                                resetForm();
                                 updateTotalKinerjaUI();
                                 updateTodayKinerjaUI();
-                                btnSimpan.innerText = "Simpan Data"; 
+                                btnSimpan.innerText = "Simpan Data";
                             })
-                            .withFailureHandler((err) => { 
-                                showNotification('Gagal: ' + err, 'error'); 
-                                btnSimpan.disabled = false; 
-                                btnSimpan.innerText = "Simpan Data"; 
+                            .withFailureHandler((err) => {
+                                showNotification('Gagal: ' + err, 'error');
+                                btnSimpan.disabled = false;
+                                btnSimpan.innerText = "Simpan Data";
                             })
                             .simpanDataSpreadsheet(payload);
-                    } 
-                    else if (GOOGLE_WEB_APP_URL !== "") {
+                    } else if (GOOGLE_WEB_APP_URL !== "") {
                         fetch(GOOGLE_WEB_APP_URL, {
                             method: 'POST',
                             body: JSON.stringify(payload)
@@ -1147,7 +1226,7 @@
                         .then(result => {
                             if (result.status === 'success') {
                                 showNotification('Berhasil disimpan!', 'success');
-                                resetForm(false);
+                                resetForm();
                                 updateTotalKinerjaUI();
                                 updateTodayKinerjaUI();
                             } else {
@@ -1163,22 +1242,20 @@
                             btnSimpan.innerText = "Simpan Data";
                         });
                     } else {
-                        showNotification('Tidak terhubung ke server. Harap isi variabel GOOGLE_WEB_APP_URL.', 'error');
-                        btnSimpan.disabled = false;
+                        showNotification('Mode Lokal: Data tervalidasi (isi GOOGLE_WEB_APP_URL untuk simpan ke Spreadsheet).', 'success');
+                        resetForm();
+                        updateTotalKinerjaUI();
+                        updateTodayKinerjaUI();
                         btnSimpan.innerText = "Simpan Data";
                     }
                 }
             });
 
-            function resetForm(clearDate = false) {
-                const savedDate = tanggalInput.value;
+            function resetForm() {
                 form.reset();
-                if (!clearDate) {
-                    tanggalInput.value = savedDate;
-                }
                 lantaiInput.value = "";
                 lemariContainer.classList.add('hidden');
-                ['nip', 'tanggal', 'instansi', 'lantai', 'rollopack', 'lemari', 'rak'].forEach(id => setError(id + 'Error', ''));
+                ['tanggal', 'nip', 'instansi', 'lantai', 'rollopack', 'lemari', 'rak'].forEach(id => setError(id + 'Error', ''));
                 nipInput.placeholder = nipType.value === 'baru' ? "Contoh: 198001012010011001 (18 Digit)" : "Contoh: 12345678 (8 Digit)";
                 validateNipStatus();
             }
@@ -1204,7 +1281,7 @@
                 notifTimeout = setTimeout(() => notif.classList.add('translate-x-full', 'opacity-0'), 4000);
             }
             
-            // Inisialisasi Kunci Form saat pertama kali dimuat
+            // Inisialisasi status penguncian form saat pertama kali dimuat
             validateNipStatus();
         });
     </script>
