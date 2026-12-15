@@ -159,45 +159,8 @@
                 </button>
             </div>
 
-            <!-- Filter & Sortir Data: Rentang Tanggal, Nama Petugas, & Urutan -->
-            <div class="bg-gray-50 border-b border-gray-200 p-5 md:p-6">
-                <p class="text-sm font-semibold text-gray-700 mb-3">Filter &amp; Sortir Data Kinerja</p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div class="space-y-1">
-                        <label for="adminStartDate" class="block text-xs font-medium text-gray-600">Tanggal Mulai</label>
-                        <input type="date" id="adminStartDate" class="w-full p-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white outline-none text-sm">
-                    </div>
-                    <div class="space-y-1">
-                        <label for="adminEndDate" class="block text-xs font-medium text-gray-600">Tanggal Akhir</label>
-                        <input type="date" id="adminEndDate" class="w-full p-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white outline-none text-sm">
-                    </div>
-                    <div class="space-y-1">
-                        <label for="adminFilterPetugas" class="block text-xs font-medium text-gray-600">Nama Petugas</label>
-                        <select id="adminFilterPetugas" class="w-full p-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white outline-none text-sm cursor-pointer">
-                            <option value="">Semua Petugas</option>
-                        </select>
-                    </div>
-                    <div class="space-y-1">
-                        <label for="adminSortOrder" class="block text-xs font-medium text-gray-600">Urutkan Data</label>
-                        <select id="adminSortOrder" class="w-full p-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white outline-none text-sm cursor-pointer">
-                            <option value="nama_asc">Nama Petugas (A - Z)</option>
-                            <option value="jumlah_desc">Jumlah NIP Terbanyak</option>
-                            <option value="jumlah_asc">Jumlah NIP Terdikit</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="mt-4 flex flex-wrap gap-3">
-                    <button type="button" id="btnFilterAdmin" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2.5 rounded-lg shadow-sm transition-colors">
-                        Terapkan Filter
-                    </button>
-                    <button type="button" id="btnResetFilterAdmin" class="bg-white hover:bg-gray-100 text-gray-700 text-sm font-semibold px-4 py-2.5 rounded-lg border border-gray-300 transition-colors">
-                        Tampilkan Semua
-                    </button>
-                </div>
-            </div>
-
-            <!-- Kartu Podium Top 3 Petugas (Kiri: #2 Perak, Tengah: #1 Emas, Kanan: #3 Perunggu) -->
-            <div id="adminTopThreeSection" class="px-6 pt-6 pb-2">
+            <!-- Kartu Podium Top 3 Petugas (Posisi Paling Atas - Kiri: #2 Perak, Tengah: #1 Emas, Kanan: #3 Perunggu) -->
+            <div id="adminTopThreeSection" class="px-6 py-6 bg-white border-b border-gray-200">
                 <div class="flex items-center justify-between mb-4">
                     <h2 class="text-sm md:text-base font-bold text-gray-800 uppercase tracking-wide flex items-center gap-2">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-amber-500" viewBox="0 0 24 24" fill="currentColor">
@@ -261,6 +224,43 @@
                             <span id="top3Count" class="text-base md:text-lg font-extrabold text-orange-800">0 NIP</span>
                         </div>
                     </div>
+                </div>
+            </div>
+
+            <!-- Filter & Sortir Data: Rentang Tanggal, Nama Petugas, & Urutan -->
+            <div class="bg-gray-50 border-b border-gray-200 p-5 md:p-6">
+                <p class="text-sm font-semibold text-gray-700 mb-3">Filter &amp; Sortir Data Kinerja</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="space-y-1">
+                        <label for="adminStartDate" class="block text-xs font-medium text-gray-600">Tanggal Mulai</label>
+                        <input type="date" id="adminStartDate" class="w-full p-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white outline-none text-sm">
+                    </div>
+                    <div class="space-y-1">
+                        <label for="adminEndDate" class="block text-xs font-medium text-gray-600">Tanggal Akhir</label>
+                        <input type="date" id="adminEndDate" class="w-full p-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white outline-none text-sm">
+                    </div>
+                    <div class="space-y-1">
+                        <label for="adminFilterPetugas" class="block text-xs font-medium text-gray-600">Nama Petugas</label>
+                        <select id="adminFilterPetugas" class="w-full p-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white outline-none text-sm cursor-pointer">
+                            <option value="">Semua Petugas</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1">
+                        <label for="adminSortOrder" class="block text-xs font-medium text-gray-600">Urutkan Data</label>
+                        <select id="adminSortOrder" class="w-full p-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white outline-none text-sm cursor-pointer">
+                            <option value="nama_asc">Nama Petugas (A - Z)</option>
+                            <option value="jumlah_desc">Jumlah NIP Terbanyak</option>
+                            <option value="jumlah_asc">Jumlah NIP Terdikit</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mt-4 flex flex-wrap gap-3">
+                    <button type="button" id="btnFilterAdmin" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2.5 rounded-lg shadow-sm transition-colors">
+                        Terapkan Filter
+                    </button>
+                    <button type="button" id="btnResetFilterAdmin" class="bg-white hover:bg-gray-100 text-gray-700 text-sm font-semibold px-4 py-2.5 rounded-lg border border-gray-300 transition-colors">
+                        Tampilkan Semua
+                    </button>
                 </div>
             </div>
 
