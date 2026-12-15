@@ -335,10 +335,10 @@
         // ====================================================================
         // KONFIGURASI API (Tempel URL Web App dari Google Apps Script di sini)
         // ====================================================================
-        const GOOGLE_WEB_APP_URL = ""; 
+        const GOOGLE_WEB_APP_URL = "";
         // ====================================================================
 
-        // Kunci fitur klik kanan pada seluruh sistem
+        // Mengunci fitur klik kanan di seluruh halaman
         document.addEventListener('contextmenu', function(e) {
             e.preventDefault();
         });
@@ -346,9 +346,9 @@
         document.addEventListener('DOMContentLoaded', () => {
             let currentUser = "";
             const form = document.getElementById('arsipForm');
+            const tanggalInput = document.getElementById('tanggal');
             const nipType = document.getElementById('jenisNip');
             const nipInput = document.getElementById('nip');
-            const tanggalInput = document.getElementById('tanggal');
             const instansiInput = document.getElementById('instansi');
             const lantaiInput = document.getElementById('lantai');
             const rollopackInput = document.getElementById('rollopack');
@@ -356,12 +356,12 @@
             const lemariInput = document.getElementById('lemari');
             const rakInput = document.getElementById('rak');
             const btnSimpan = document.getElementById('btnSimpan');
-            
-            const userDropdown = document.getElementById('userDropdown');
-            const adminFilterPetugas = document.getElementById('adminFilterPetugas');
-            const btnMasuk = document.getElementById('btnMasuk');
 
-            // Daftar petugas default (urut abjad)
+            const userDropdown = document.getElementById('userDropdown');
+            const btnMasuk = document.getElementById('btnMasuk');
+            const adminFilterPetugas = document.getElementById('adminFilterPetugas');
+
+            // Daftar petugas default untuk dropdown login halaman utama (urut abjad)
             let daftarPetugasList = [
                 "Alfira Risty Elmagita",
                 "Anggi Bhimantara",
@@ -372,6 +372,33 @@
                 "Riyandi Darmawan Putra",
                 "Saffa Dwi Ryanto"
             ];
+
+            // Daftar petugas khusus yang ditampilkan pada halaman Admin (capaian kinerja & filter)
+            const ADMIN_ALLOWED_PETUGAS = [
+                "BELLA YUSTIKA TUTIK SUNDARI",
+                "BINTANG ASHARA BELA",
+                "PANDU ARI PRAMUDYA",
+                "RADITHYA AKMAL AL JALAL",
+                "SUSI SUSANTI",
+                "SYABRINA OCTAVIANI",
+                "SYAFINA KINAYA AMELIA",
+                "SYAFRIZAL"
+            ].sort((a, b) => a.localeCompare(b, 'id'));
+
+            // --- Mengisi Dropdown Filter Petugas Khusus Admin ---
+            function renderAdminFilterPetugasDropdown() {
+                const prevAdminFilterVal = adminFilterPetugas.value;
+                adminFilterPetugas.innerHTML = '<option value="">Semua Petugas</option>';
+                ADMIN_ALLOWED_PETUGAS.forEach(nama => {
+                    const opt = document.createElement('option');
+                    opt.value = nama;
+                    opt.textContent = nama;
+                    adminFilterPetugas.appendChild(opt);
+                });
+                if (prevAdminFilterVal && ADMIN_ALLOWED_PETUGAS.includes(prevAdminFilterVal)) {
+                    adminFilterPetugas.value = prevAdminFilterVal;
+                }
+            }
 
             // --- Mengisi Dropdown Nama Petugas (Halaman Utama & Filter Admin) ---
             function renderPetugasDropdowns(list) {
@@ -391,18 +418,8 @@
                     userDropdown.value = prevUserVal;
                 }
 
-                // 2. Dropdown Filter Admin
-                const prevAdminFilterVal = adminFilterPetugas.value;
-                adminFilterPetugas.innerHTML = '<option value="">Semua Petugas</option>';
-                sorted.forEach(nama => {
-                    const opt = document.createElement('option');
-                    opt.value = nama;
-                    opt.textContent = nama;
-                    adminFilterPetugas.appendChild(opt);
-                });
-                if (prevAdminFilterVal && sorted.includes(prevAdminFilterVal)) {
-                    adminFilterPetugas.value = prevAdminFilterVal;
-                }
+                // 2. Dropdown Filter Admin (hanya 8 petugas yang ditentukan)
+                renderAdminFilterPetugasDropdown();
             }
 
             // --- Memuat Daftar Petugas Terbaru dari Server ---
@@ -635,13 +652,36 @@
 
                 petugasLabel.textContent = filterPetugas ? filterPetugas : "Semua Petugas";
 
+                // Menyaring hasil rekap agar selalu hanya menampilkan 8 petugas khusus Admin
+                const applyAdminWhitelist = (rawRekap) => {
+                    const targetNames = filterPetugas
+                        ? ADMIN_ALLOWED_PETUGAS.filter(n => n === filterPetugas)
+                        : ADMIN_ALLOWED_PETUGAS;
+
+                    const rawMap = {};
+                    (rawRekap || []).forEach(item => {
+                        if (item && item.nama) {
+                            rawMap[String(item.nama).trim().toUpperCase()] = Number(item.jumlah) || 0;
+                        }
+                    });
+
+                    const filteredRekap = targetNames.map(nama => ({
+                        nama: nama,
+                        jumlah: rawMap[nama.toUpperCase()] || 0
+                    }));
+                    const filteredTotal = filteredRekap.reduce((sum, item) => sum + item.jumlah, 0);
+                    renderAdminTable(filteredRekap, filteredTotal);
+                };
+
                 if (typeof google !== 'undefined' && google.script && google.script.run) {
                     google.script.run
                         .withSuccessHandler((res) => {
                             if (Array.isArray(res.petugasList) && res.petugasList.length > 0) {
                                 renderPetugasDropdowns(res.petugasList);
+                            } else {
+                                renderAdminFilterPetugasDropdown();
                             }
-                            renderAdminTable(res.rekap || [], res.total || 0);
+                            applyAdminWhitelist(res.rekap);
                         })
                         .withFailureHandler((err) => {
                             tbody.innerHTML = '<tr><td colspan="3" class="px-4 py-6 text-center text-red-500">Gagal memuat data kinerja.</td></tr>';
@@ -661,8 +701,10 @@
                             if (data.status === 'success') {
                                 if (Array.isArray(data.petugasList) && data.petugasList.length > 0) {
                                     renderPetugasDropdowns(data.petugasList);
+                                } else {
+                                    renderAdminFilterPetugasDropdown();
                                 }
-                                renderAdminTable(data.rekap || [], data.total || 0);
+                                applyAdminWhitelist(data.rekap);
                             } else {
                                 tbody.innerHTML = '<tr><td colspan="3" class="px-4 py-6 text-center text-red-500">Gagal memuat data kinerja.</td></tr>';
                             }
@@ -671,11 +713,8 @@
                             tbody.innerHTML = '<tr><td colspan="3" class="px-4 py-6 text-center text-red-500">Gagal menghubungi server.</td></tr>';
                         });
                 } else {
-                    const filteredNames = filterPetugas
-                        ? daftarPetugasList.filter(nama => nama === filterPetugas)
-                        : daftarPetugasList;
-                    const fallbackData = filteredNames.map(nama => ({ nama, jumlah: 0 }));
-                    renderAdminTable(fallbackData, 0);
+                    renderAdminFilterPetugasDropdown();
+                    applyAdminWhitelist([]);
                 }
             }
 
