@@ -330,7 +330,7 @@
                             <select id="adminSortOrder" class="w-full p-2.5 text-sm border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-blue-500 outline-none cursor-pointer">
                                 <option value="nama_asc">Nama Petugas (A - Z)</option>
                                 <option value="jumlah_desc">Jumlah NIP Terbanyak</option>
-                                <option value="jumlah_asc">Jumlah NIP Terdikit</option>
+                                <option value="jumlah_asc">Jumlah NIP Paling Sedikit</option>
                             </select>
                         </div>
                         <div class="lg:col-span-2 flex gap-2">
@@ -782,7 +782,7 @@
                 if (sortMode === 'jumlah_desc') {
                     sortLabel.textContent = 'Jumlah NIP Terbanyak';
                 } else if (sortMode === 'jumlah_asc') {
-                    sortLabel.textContent = 'Jumlah NIP Terdikit';
+                    sortLabel.textContent = 'Jumlah NIP Paling Sedikit';
                 } else {
                     sortLabel.textContent = 'Nama Petugas (A - Z)';
                 }
