@@ -22,9 +22,30 @@
         input[type=number] {
             -moz-appearance: textfield;
         }
+        /* Animasi kemunculan kartu podium Top 3 */
+        @keyframes podiumPop {
+            0% {
+                opacity: 0;
+                transform: translateY(16px) scale(0.94);
+            }
+            65% {
+                opacity: 1;
+                transform: translateY(-4px) scale(1.02);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .animate-podium-pop {
+            animation: podiumPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
     </style>
 </head>
 <body id="appBody" class="text-gray-800 antialiased min-h-screen p-4 md:p-8 flex items-center justify-center transition-all duration-300">
+
+    <!-- Canvas Overlay untuk Efek Animasi Confetti Podium Admin -->
+    <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50 hidden"></canvas>
 
     <!-- Notifikasi Toast -->
     <div id="notification" class="fixed top-5 right-5 z-50 transform transition-all duration-300 translate-x-full opacity-0 max-w-sm w-full bg-white shadow-lg rounded-lg pointer-events-auto ring-1 ring-black ring-opacity-5 overflow-hidden">
@@ -254,14 +275,14 @@
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-amber-500" viewBox="0 0 20 20" fill="currentColor">
                                 <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                             </svg>
-                            Peringkat 3 Petugas dengan Input NIP Terbanyak
+                            Petugas dengan Kinerja Terbanyak
                         </h3>
                         <span class="text-[11px] text-slate-500 hidden sm:inline">Berdasarkan rentang tanggal aktif</span>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 items-end">
                         <!-- PERINGKAT #2 (KIRI - TROFI PERAK) -->
-                        <div class="order-2 md:order-1 bg-white border-2 border-slate-300 rounded-xl p-3.5 sm:p-4 shadow-sm flex flex-col items-center text-center relative transition-transform hover:-translate-y-0.5">
+                        <div id="podiumCard2" class="order-2 md:order-1 bg-white border-2 border-slate-300 rounded-xl p-3.5 sm:p-4 shadow-sm flex flex-col items-center text-center relative transition-transform hover:-translate-y-0.5">
                             <div class="flex items-center justify-center gap-1.5 bg-slate-100 border border-slate-300 text-slate-700 px-3 py-1 rounded-full mb-2">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-500" viewBox="0 0 24 24" fill="currentColor">
                                     <path d="M5 3h14v2h-1v3.28A6.993 6.993 0 0113 14.9V18h4v3H7v-3h4v-3.1a6.993 6.993 0 01-5-6.62V5H5V3zm3 2v3.28A5.002 5.002 0 0012 13a5.002 5.002 0 004-4.72V5H8zM2 5h2v3a3 3 0 01-2-2.83V5zm18 0h2v.17A3 3 0 0120 8V5z"/>
@@ -276,7 +297,7 @@
                         </div>
 
                         <!-- PERINGKAT #1 (TENGAH - TROFI EMAS) -->
-                        <div class="order-1 md:order-2 bg-gradient-to-b from-amber-50 to-white border-2 border-amber-400 rounded-xl p-4 sm:p-5 shadow-md flex flex-col items-center text-center relative md:pb-6 transition-transform hover:-translate-y-0.5">
+                        <div id="podiumCard1" class="order-1 md:order-2 bg-gradient-to-b from-amber-50 to-white border-2 border-amber-400 rounded-xl p-4 sm:p-5 shadow-md flex flex-col items-center text-center relative md:pb-6 transition-transform hover:-translate-y-0.5">
                             <div class="flex items-center justify-center gap-1.5 bg-amber-100 border border-amber-300 text-amber-800 px-3.5 py-1 rounded-full mb-2.5 shadow-xs">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-amber-500" viewBox="0 0 24 24" fill="currentColor">
                                     <path d="M5 3h14v2h-1v3.28A6.993 6.993 0 0113 14.9V18h4v3H7v-3h4v-3.1a6.993 6.993 0 01-5-6.62V5H5V3zm3 2v3.28A5.002 5.002 0 0012 13a5.002 5.002 0 004-4.72V5H8zM2 5h2v3a3 3 0 01-2-2.83V5zm18 0h2v.17A3 3 0 0120 8V5z"/>
@@ -291,7 +312,7 @@
                         </div>
 
                         <!-- PERINGKAT #3 (KANAN - TROFI PERUNGGU) -->
-                        <div class="order-3 md:order-3 bg-white border-2 border-orange-300 rounded-xl p-3.5 sm:p-4 shadow-sm flex flex-col items-center text-center relative transition-transform hover:-translate-y-0.5">
+                        <div id="podiumCard3" class="order-3 md:order-3 bg-white border-2 border-orange-300 rounded-xl p-3.5 sm:p-4 shadow-sm flex flex-col items-center text-center relative transition-transform hover:-translate-y-0.5">
                             <div class="flex items-center justify-center gap-1.5 bg-orange-50 border border-orange-300 text-orange-800 px-3 py-1 rounded-full mb-2">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-600" viewBox="0 0 24 24" fill="currentColor">
                                     <path d="M5 3h14v2h-1v3.28A6.993 6.993 0 0113 14.9V18h4v3H7v-3h4v-3.1a6.993 6.993 0 01-5-6.62V5H5V3zm3 2v3.28A5.002 5.002 0 0012 13a5.002 5.002 0 004-4.72V5H8zM2 5h2v3a3 3 0 01-2-2.83V5zm18 0h2v.17A3 3 0 0120 8V5z"/>
@@ -480,6 +501,119 @@
             const adminFilterPetugas = document.getElementById('adminFilterPetugas');
             const adminSortOrder = document.getElementById('adminSortOrder');
 
+            // ================================================================
+            // MESIN ANIMASI CONFETTI PODIUM TOP 3 (HTML5 CANVAS)
+            // ================================================================
+            let confettiAnimId = null;
+
+            function triggerPodiumConfetti() {
+                const canvas = document.getElementById('confettiCanvas');
+                const podiumSection = document.getElementById('adminTopThreeSection');
+                if (!canvas || !podiumSection) return;
+
+                if (confettiAnimId) {
+                    cancelAnimationFrame(confettiAnimId);
+                    confettiAnimId = null;
+                }
+
+                const ctx = canvas.getContext('2d');
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                canvas.classList.remove('hidden');
+
+                const rect = podiumSection.getBoundingClientRect();
+                const origins = [
+                    { x: rect.left + rect.width * 0.22, y: rect.top + rect.height * 0.45, count: 40 }, // Podium #2 (Kiri)
+                    { x: rect.left + rect.width * 0.50, y: rect.top + rect.height * 0.35, count: 70 }, // Podium #1 (Tengah)
+                    { x: rect.left + rect.width * 0.78, y: rect.top + rect.height * 0.45, count: 40 }  // Podium #3 (Kanan)
+                ];
+
+                const colors = [
+                    '#F59E0B', // Emas
+                    '#FBBF24', // Kuning Cerah
+                    '#94A3B8', // Perak
+                    '#EA580C', // Perunggu
+                    '#3B82F6', // Biru
+                    '#10B981', // Hijau Emerald
+                    '#F43F5E', // Merah Muda
+                    '#8B5CF6'  // Ungu
+                ];
+
+                const particles = [];
+                origins.forEach(origin => {
+                    for (let i = 0; i < origin.count; i++) {
+                        const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.45;
+                        const speed = 4.5 + Math.random() * 8.5;
+                        particles.push({
+                            x: origin.x + (Math.random() - 0.5) * 30,
+                            y: origin.y,
+                            vx: Math.cos(angle) * speed,
+                            vy: Math.sin(angle) * speed - 1.5,
+                            size: 6 + Math.random() * 6,
+                            color: colors[Math.floor(Math.random() * colors.length)],
+                            shape: Math.random() > 0.3 ? 'rect' : 'circle',
+                            rotation: Math.random() * Math.PI * 2,
+                            rotSpeed: (Math.random() - 0.5) * 0.22,
+                            tilt: Math.random() * Math.PI,
+                            tiltSpeed: 0.08 + Math.random() * 0.1,
+                            alpha: 1
+                        });
+                    }
+                });
+
+                const startTime = performance.now();
+                const duration = 3400; // Durasi total efek confetti (3.4 detik)
+
+                function animateConfetti(now) {
+                    const elapsed = now - startTime;
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                    let activeCount = 0;
+                    for (let i = 0; i < particles.length; i++) {
+                        const p = particles[i];
+                        p.vy += 0.22; // Gravitasi
+                        p.vx *= 0.985; // Hambatan udara horizontal
+                        p.x += p.vx + Math.sin(p.tilt) * 0.8;
+                        p.y += p.vy;
+                        p.rotation += p.rotSpeed;
+                        p.tilt += p.tiltSpeed;
+
+                        if (elapsed > duration - 800) {
+                            p.alpha = Math.max(0, 1 - (elapsed - (duration - 800)) / 800);
+                        }
+
+                        if (p.alpha > 0 && p.y < canvas.height + 30) {
+                            activeCount++;
+                            ctx.save();
+                            ctx.globalAlpha = p.alpha;
+                            ctx.translate(p.x, p.y);
+                            ctx.rotate(p.rotation);
+                            ctx.fillStyle = p.color;
+
+                            if (p.shape === 'rect') {
+                                const scaleY = Math.cos(p.tilt);
+                                ctx.fillRect(-p.size / 2, (-p.size * 0.6 * scaleY) / 2, p.size, p.size * 0.6 * Math.abs(scaleY || 0.2));
+                            } else {
+                                ctx.beginPath();
+                                ctx.arc(0, 0, p.size * 0.42, 0, Math.PI * 2);
+                                ctx.fill();
+                            }
+                            ctx.restore();
+                        }
+                    }
+
+                    if (activeCount > 0 && elapsed < duration) {
+                        confettiAnimId = requestAnimationFrame(animateConfetti);
+                    } else {
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                        canvas.classList.add('hidden');
+                        confettiAnimId = null;
+                    }
+                }
+
+                confettiAnimId = requestAnimationFrame(animateConfetti);
+            }
+
             // Helper untuk mendapatkan label mentor pada kartu podium
             function getMentorLabel(namaPetugas) {
                 if (!namaPetugas || namaPetugas === '-') return 'Mentor : -';
@@ -487,7 +621,7 @@
                 return mentor ? `Mentor : ${mentor}` : 'Mentor : -';
             }
 
-            // --- Merender Kartu Podium 3 Petugas Teratas ---
+            // --- Merender Kartu Podium 3 Petugas Teratas + Efek Confetti ---
             function renderAdminTopThree(rekapList) {
                 const sortedByTop = [...rekapList].sort((a, b) => {
                     if (b.jumlah !== a.jumlah) return b.jumlah - a.jumlah;
@@ -509,6 +643,22 @@
                 document.getElementById('top3Name').textContent = third.nama;
                 document.getElementById('top3Mentor').textContent = getMentorLabel(third.nama);
                 document.getElementById('top3Count').textContent = `${third.jumlah} NIP`;
+
+                // Memicu animasi pop kartu podium dan semburan confetti jika nama petugas muncul
+                const hasValidTopThree = first.nama !== '-' || second.nama !== '-' || third.nama !== '-';
+                const adminViewEl = document.getElementById('adminView');
+                if (hasValidTopThree && adminViewEl && !adminViewEl.classList.contains('hidden')) {
+                    ['podiumCard2', 'podiumCard1', 'podiumCard3'].forEach((cardId, idx) => {
+                        const card = document.getElementById(cardId);
+                        if (card) {
+                            card.classList.remove('animate-podium-pop');
+                            void card.offsetWidth; // Trigger reflow agar animasi ulang mulus
+                            card.style.animationDelay = `${idx * 90}ms`;
+                            card.classList.add('animate-podium-pop');
+                        }
+                    });
+                    requestAnimationFrame(() => triggerPodiumConfetti());
+                }
             }
 
             // --- Menampilkan Tanggal Hari Ini ---
@@ -745,7 +895,7 @@
                     adminFilterPetugas.value = '';
                     adminSortOrder.value = 'nama_asc';
                     showNotification('Login Admin berhasil!', 'success');
-                    loadAdminKinerja('', '', '');
+                    loadAdminKinerja('', '');
                 } else {
                     adminLoginError.textContent = 'Username atau Password Admin salah!';
                     adminLoginError.classList.remove('hidden');
@@ -763,6 +913,8 @@
             });
 
             document.getElementById('btnLogoutAdmin').addEventListener('click', () => {
+                const canvas = document.getElementById('confettiCanvas');
+                if (canvas) canvas.classList.add('hidden');
                 setAdminFullscreenMode(false);
                 document.getElementById('loginView').classList.remove('hidden');
                 loadTotalKinerja();
