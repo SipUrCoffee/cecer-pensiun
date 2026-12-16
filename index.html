@@ -4,17 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pencatatan Arsip Tercecer Pensiun</title>
-    <!-- Tailwind CSS untuk styling responsif -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- SheetJS (XLSX) untuk fitur Ekspor Kinerja ke Excel -->
-    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+    <!-- Pustaka SheetJS untuk Ekspor Laporan Kinerja ke Excel (.xlsx) -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
         /* Menghilangkan panah spinner pada input angka */
         input::-webkit-outer-spin-button,
-        input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-        input[type=number] { -moz-appearance: textfield; }
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
     </style>
 </head>
 <body id="appBody" class="text-gray-800 antialiased min-h-screen p-4 md:p-8 flex items-center justify-center transition-all duration-300">
@@ -35,39 +42,10 @@
         </div>
     </div>
 
-    <!-- Modal Tambah Nama Petugas (Khusus Admin) -->
-    <div id="addPetugasModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-gray-900 bg-opacity-60 transition-opacity">
-        <div class="bg-white rounded-xl shadow-xl max-w-md w-full overflow-hidden">
-            <div class="bg-gray-800 px-6 py-4 flex justify-between items-center">
-                <h3 class="text-base md:text-lg font-bold text-white">Tambah Nama Petugas</h3>
-                <button type="button" id="btnCloseModalX" class="text-gray-300 hover:text-white focus:outline-none">
-                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
-            </div>
-            <div class="p-6 space-y-4">
-                <div class="space-y-2">
-                    <label for="newPetugasName" class="block text-sm font-semibold text-gray-700">Nama Lengkap Petugas</label>
-                    <input type="text" id="newPetugasName" placeholder="Contoh: Budi Santoso" autocomplete="off" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
-                    <p id="addPetugasError" class="text-red-500 text-xs hidden"></p>
-                </div>
-                <div class="pt-2 flex flex-col sm:flex-row gap-3 justify-end">
-                    <button type="button" id="btnCancelAddPetugas" class="w-full sm:w-auto px-4 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-semibold rounded-lg border border-gray-300 transition-colors">
-                        Batal
-                    </button>
-                    <button type="button" id="btnSaveAddPetugas" class="w-full sm:w-auto px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg shadow transition-colors">
-                        Simpan Petugas
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <div id="mainContainer" class="w-full max-w-4xl mx-auto relative transition-all duration-300">
         
         <!-- ================================================================ -->
-        <!-- 1. HALAMAN MUKA / PILIH PETUGAS                                  -->
+        <!-- 1. HALAMAN MUKA / LOGIN PETUGAS                                  -->
         <!-- ================================================================ -->
         <div id="loginView" class="max-w-2xl mx-auto bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300 block">
             <div class="bg-blue-600 px-6 py-6 text-center">
@@ -83,7 +61,7 @@
             </div>
             
             <div class="p-6 md:p-8 space-y-6">
-                <!-- Dropdown Pilih Nama Petugas (Urut Abjad & Sinkron Server) -->
+                <!-- Dropdown Pilih Nama Petugas -->
                 <div class="space-y-2">
                     <label for="userDropdown" class="block text-sm font-semibold text-gray-700">Nama Petugas</label>
                     <select id="userDropdown" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-gray-50 outline-none cursor-pointer">
@@ -97,8 +75,8 @@
 
                 <!-- Tombol Login Admin -->
                 <div class="pt-4 border-t border-gray-100">
-                    <button type="button" id="btnLoginAdmin" class="w-full bg-gray-800 hover:bg-gray-900 text-white font-semibold py-3 px-4 rounded-lg shadow-sm transition-colors flex justify-center items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <button type="button" id="btnLoginAdmin" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-semibold py-3 px-4 rounded-lg shadow-sm transition-colors flex justify-center items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                         </svg>
                         Login Admin
@@ -108,214 +86,7 @@
         </div>
 
         <!-- ================================================================ -->
-        <!-- 2. HALAMAN LOGIN ADMIN                                           -->
-        <!-- ================================================================ -->
-        <div id="adminLoginView" class="hidden max-w-2xl mx-auto bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300">
-            <div class="bg-gray-800 px-6 py-6 text-center">
-                <h1 class="text-xl md:text-2xl font-bold text-white tracking-wide">LOGIN ADMIN</h1>
-                <p class="text-gray-300 mt-2 text-sm">Masukkan Kredensial Administrator</p>
-            </div>
-
-            <div class="p-6 md:p-8 space-y-5">
-                <div class="space-y-2">
-                    <label for="adminUsername" class="block text-sm font-semibold text-gray-700">Username</label>
-                    <input type="text" id="adminUsername" placeholder="Masukkan Username" autocomplete="off" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-700 focus:border-gray-700 outline-none">
-                </div>
-
-                <div class="space-y-2">
-                    <label for="adminPassword" class="block text-sm font-semibold text-gray-700">Password</label>
-                    <div class="relative">
-                        <input type="password" id="adminPassword" placeholder="Masukkan Password" class="w-full p-3 pr-16 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-700 focus:border-gray-700 outline-none">
-                        <button type="button" id="toggleAdminPwd" class="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-gray-700 text-xs font-medium">
-                            Lihat
-                        </button>
-                    </div>
-                </div>
-
-                <p id="adminLoginError" class="text-red-500 text-xs hidden"></p>
-
-                <div class="pt-2 flex flex-col sm:flex-row gap-3">
-                    <button type="button" id="btnSubmitAdminLogin" class="w-full sm:w-1/2 bg-gray-800 hover:bg-gray-900 text-white font-semibold py-3 px-4 rounded-lg shadow transition-colors flex justify-center items-center">
-                        Masuk Admin
-                    </button>
-                    <button type="button" id="btnBackFromAdminLogin" class="w-full sm:w-1/2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-3 px-4 rounded-lg border border-gray-300 transition-colors flex justify-center items-center">
-                        Kembali
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- ================================================================ -->
-        <!-- 3. HALAMAN KHUSUS ADMIN (CAPAIAN KINERJA PETUGAS)                -->
-        <!-- ================================================================ -->
-        <div id="adminView" class="hidden w-full flex-1 min-h-[calc(100vh-1rem)] sm:min-h-[calc(100vh-2rem)] md:min-h-[calc(100vh-3rem)] bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300 flex-col">
-            <div class="bg-gray-800 px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center shrink-0">
-                <div>
-                    <h1 class="text-lg md:text-xl font-bold text-white tracking-wide">CAPAIAN KINERJA PETUGAS</h1>
-                    <p class="text-xs text-gray-300">Dashboard Administrator</p>
-                </div>
-                <button type="button" id="btnLogoutAdmin" class="bg-red-600 hover:bg-red-700 text-white text-xs md:text-sm font-semibold px-4 py-2 rounded-lg shadow transition-colors">
-                    Keluar
-                </button>
-            </div>
-
-            <!-- Kartu Podium Top 3 Petugas (Posisi Paling Atas - Kiri: #2 Perak, Tengah: #1 Emas, Kanan: #3 Perunggu) -->
-            <div id="adminTopThreeSection" class="px-4 sm:px-6 lg:px-8 py-5 bg-white border-b border-gray-200 shrink-0">
-                <div class="flex items-center justify-between mb-4">
-                    <h2 class="text-sm md:text-base font-bold text-gray-800 uppercase tracking-wide flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-amber-500" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M5 3h14v2h3v4c0 2.76-2.24 5-5 5h-.34A6.01 6.01 0 0113 16.92V19h4v2H7v-2h4v-2.08A6.01 6.01 0 017.34 14H7c-2.76 0-5-2.24-5-5V5h3V3zm0 4H4v2c0 1.65 1.35 3 3 3h.05A5.98 5.98 0 016 8.5V7H5zm14 0h-1v1.5c0 1.29-.41 2.49-1.05 3.5H17c1.65 0 3-1.35 3-3V7h-1z"/>
-                        </svg>
-                        Peringkat 3 Petugas Teratas
-                    </h2>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 lg:gap-6 items-end">
-                    <!-- Peringkat #2 (Sebelah Kiri - Trofi Perak) -->
-                    <div class="order-2 sm:order-1 bg-gradient-to-b from-slate-50 to-slate-100 border-2 border-slate-300 rounded-xl p-4 text-center shadow-sm transition-transform hover:-translate-y-0.5">
-                        <div class="relative inline-flex flex-col items-center justify-center mb-2">
-                            <div class="w-12 h-12 rounded-full bg-slate-200 border border-slate-300 flex items-center justify-center shadow-inner">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-slate-500" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M5 3h14v2h3v4c0 2.76-2.24 5-5 5h-.34A6.01 6.01 0 0113 16.92V19h4v2H7v-2h4v-2.08A6.01 6.01 0 017.34 14H7c-2.76 0-5-2.24-5-5V5h3V3zm0 4H4v2c0 1.65 1.35 3 3 3h.05A5.98 5.98 0 016 8.5V7H5zm14 0h-1v1.5c0 1.29-.41 2.49-1.05 3.5H17c1.65 0 3-1.35 3-3V7h-1z"/>
-                                </svg>
-                            </div>
-                            <span class="mt-1.5 inline-block px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-slate-600 text-white tracking-wider shadow-sm">
-                                #2
-                            </span>
-                        </div>
-                        <p id="top2Name" class="text-xs md:text-sm font-bold text-gray-800 line-clamp-2 min-h-[2.25rem] flex items-center justify-center">-</p>
-                        <div class="mt-2 pt-2 border-t border-slate-200">
-                            <span id="top2Count" class="text-base md:text-lg font-extrabold text-slate-700">0 NIP</span>
-                        </div>
-                    </div>
-
-                    <!-- Peringkat #1 (Tengah - Trofi Emas) -->
-                    <div class="order-1 sm:order-2 bg-gradient-to-b from-amber-50 via-yellow-50 to-amber-100 border-2 border-amber-400 rounded-xl p-5 text-center shadow-md transition-transform hover:-translate-y-0.5">
-                        <div class="relative inline-flex flex-col items-center justify-center mb-2.5">
-                            <div class="w-14 h-14 rounded-full bg-amber-200/80 border-2 border-amber-400 flex items-center justify-center shadow-inner">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-amber-500" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M5 3h14v2h3v4c0 2.76-2.24 5-5 5h-.34A6.01 6.01 0 0113 16.92V19h4v2H7v-2h4v-2.08A6.01 6.01 0 017.34 14H7c-2.76 0-5-2.24-5-5V5h3V3zm0 4H4v2c0 1.65 1.35 3 3 3h.05A5.98 5.98 0 016 8.5V7H5zm14 0h-1v1.5c0 1.29-.41 2.49-1.05 3.5H17c1.65 0 3-1.35 3-3V7h-1z"/>
-                                </svg>
-                            </div>
-                            <span class="mt-1.5 inline-block px-3 py-0.5 text-xs font-extrabold rounded-full bg-amber-500 text-white tracking-wider shadow-sm">
-                                #1
-                            </span>
-                        </div>
-                        <p id="top1Name" class="text-sm md:text-base font-bold text-gray-900 line-clamp-2 min-h-[2.5rem] flex items-center justify-center">-</p>
-                        <div class="mt-2.5 pt-2.5 border-t border-amber-300/70">
-                            <span id="top1Count" class="text-lg md:text-xl font-extrabold text-amber-700">0 NIP</span>
-                        </div>
-                    </div>
-
-                    <!-- Peringkat #3 (Sebelah Kanan - Trofi Perunggu) -->
-                    <div class="order-3 bg-gradient-to-b from-orange-50 to-amber-50/80 border-2 border-orange-300 rounded-xl p-4 text-center shadow-sm transition-transform hover:-translate-y-0.5">
-                        <div class="relative inline-flex flex-col items-center justify-center mb-2">
-                            <div class="w-12 h-12 rounded-full bg-orange-200/80 border border-orange-300 flex items-center justify-center shadow-inner">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-orange-600" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M5 3h14v2h3v4c0 2.76-2.24 5-5 5h-.34A6.01 6.01 0 0113 16.92V19h4v2H7v-2h4v-2.08A6.01 6.01 0 017.34 14H7c-2.76 0-5-2.24-5-5V5h3V3zm0 4H4v2c0 1.65 1.35 3 3 3h.05A5.98 5.98 0 016 8.5V7H5zm14 0h-1v1.5c0 1.29-.41 2.49-1.05 3.5H17c1.65 0 3-1.35 3-3V7h-1z"/>
-                                </svg>
-                            </div>
-                            <span class="mt-1.5 inline-block px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-orange-700 text-white tracking-wider shadow-sm">
-                                #3
-                            </span>
-                        </div>
-                        <p id="top3Name" class="text-xs md:text-sm font-bold text-gray-800 line-clamp-2 min-h-[2.25rem] flex items-center justify-center">-</p>
-                        <div class="mt-2 pt-2 border-t border-orange-200">
-                            <span id="top3Count" class="text-base md:text-lg font-extrabold text-orange-800">0 NIP</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Filter & Sortir Data: Rentang Tanggal, Nama Petugas, & Urutan -->
-            <div class="bg-gray-50 border-b border-gray-200 px-4 sm:px-6 lg:px-8 py-5 shrink-0">
-                <p class="text-sm font-semibold text-gray-700 mb-3">Filter &amp; Sortir Data Kinerja</p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
-                    <div class="space-y-1">
-                        <label for="adminStartDate" class="block text-xs font-medium text-gray-600">Tanggal Mulai</label>
-                        <input type="date" id="adminStartDate" class="w-full p-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white outline-none text-sm">
-                    </div>
-                    <div class="space-y-1">
-                        <label for="adminEndDate" class="block text-xs font-medium text-gray-600">Tanggal Akhir</label>
-                        <input type="date" id="adminEndDate" class="w-full p-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white outline-none text-sm">
-                    </div>
-                    <div class="space-y-1">
-                        <label for="adminFilterPetugas" class="block text-xs font-medium text-gray-600">Nama Petugas</label>
-                        <select id="adminFilterPetugas" class="w-full p-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white outline-none text-sm cursor-pointer">
-                            <option value="">Semua Petugas</option>
-                        </select>
-                    </div>
-                    <div class="space-y-1">
-                        <label for="adminSortOrder" class="block text-xs font-medium text-gray-600">Urutkan Data</label>
-                        <select id="adminSortOrder" class="w-full p-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white outline-none text-sm cursor-pointer">
-                            <option value="nama_asc">Nama Petugas (A - Z)</option>
-                            <option value="jumlah_desc">Jumlah NIP Terbanyak</option>
-                            <option value="jumlah_asc">Jumlah NIP Paling Sedikit</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="mt-4 flex flex-wrap gap-3">
-                    <button type="button" id="btnFilterAdmin" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2.5 rounded-lg shadow-sm transition-colors">
-                        Terapkan Filter
-                    </button>
-                    <button type="button" id="btnResetFilterAdmin" class="bg-white hover:bg-gray-100 text-gray-700 text-sm font-semibold px-4 py-2.5 rounded-lg border border-gray-300 transition-colors">
-                        Tampilkan Semua
-                    </button>
-                </div>
-            </div>
-
-            <!-- Info Filter & Sortir Aktif + Tombol Aksi (Tambah Petugas & Ekspor Kinerja) -->
-            <div class="px-4 sm:px-6 lg:px-8 pt-5 pb-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3 shrink-0">
-                <div class="text-xs sm:text-sm text-gray-600 flex flex-wrap gap-x-6 gap-y-1">
-                    <div>Periode: <span id="adminPeriodLabel" class="font-semibold text-gray-900">Semua Waktu</span></div>
-                    <div>Petugas: <span id="adminPetugasLabel" class="font-semibold text-gray-900">Semua Petugas</span></div>
-                    <div>Urutan: <span id="adminSortLabel" class="font-semibold text-gray-900">Nama Petugas (A - Z)</span></div>
-                </div>
-                <div class="flex flex-wrap gap-2.5">
-                    <button type="button" id="btnOpenAddPetugas" class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-4 py-2.5 rounded-lg shadow transition-colors flex items-center justify-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
-                        </svg>
-                        Tambah Petugas
-                    </button>
-                    <button type="button" id="btnEksporKinerja" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2.5 rounded-lg shadow transition-colors flex items-center justify-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                        </svg>
-                        Ekspor Kinerja
-                    </button>
-                </div>
-            </div>
-
-            <!-- Tabel Akumulasi Kinerja Petugas (Menyesuaikan Sisa Tinggi Display secara Fleksibel) -->
-            <div class="px-4 sm:px-6 lg:px-8 pb-6 flex-1 flex flex-col min-h-0">
-                <div class="flex-1 overflow-auto rounded-lg border border-gray-200">
-                    <table class="min-w-full divide-y divide-gray-200">
-                        <thead class="bg-gray-100 sticky top-0 z-10">
-                            <tr>
-                                <th scope="col" class="px-4 py-3.5 text-left text-xs font-bold text-gray-600 uppercase tracking-wider w-16">No</th>
-                                <th scope="col" class="px-4 py-3.5 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Nama Petugas</th>
-                                <th scope="col" class="px-4 py-3.5 text-right text-xs font-bold text-gray-600 uppercase tracking-wider">Jumlah NIP Diinput</th>
-                            </tr>
-                        </thead>
-                        <tbody id="adminKinerjaBody" class="bg-white divide-y divide-gray-200 text-sm">
-                            <tr>
-                                <td colspan="3" class="px-4 py-6 text-center text-gray-500">Memuat data kinerja...</td>
-                            </tr>
-                        </tbody>
-                        <tfoot class="bg-blue-50 border-t-2 border-blue-200 sticky bottom-0 z-10">
-                            <tr>
-                                <td colspan="2" class="px-4 py-3.5 text-sm font-bold text-blue-900">Total Keseluruhan</td>
-                                <td id="adminTotalNip" class="px-4 py-3.5 text-right text-base font-bold text-blue-900">0 NIP</td>
-                            </tr>
-                        </tfoot>
-                    </table>
-                </div>
-            </div>
-        </div>
-
-        <!-- ================================================================ -->
-        <!-- 4. HALAMAN FORM PENGISIAN DATA PETUGAS                           -->
+        <!-- 2. HALAMAN FORM PENGISIAN DATA PETUGAS                           -->
         <!-- ================================================================ -->
         <div id="formView" class="hidden max-w-2xl mx-auto bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300">
             <div class="bg-blue-600 px-6 py-4 flex justify-between items-center">
@@ -326,22 +97,23 @@
                 </div>
             </div>
 
-            <!-- Banner Jumlah NIP Diinput User Hari Ini -->
-            <div class="bg-blue-50 border-b border-blue-100 px-6 py-3 text-center text-sm">
-                <span class="text-blue-800">
-                    Input Anda Hari Ini (<span id="formDateDisplay" class="font-semibold"></span>) : <span id="userTodayDisplay" class="font-bold text-base text-blue-900">Memuat...</span> NIP
-                </span>
+            <!-- Banner Jumlah NIP Hari Ini Milik Petugas Aktif -->
+            <div class="bg-emerald-50 border-b border-emerald-100 px-6 py-3 text-center">
+                <p class="text-xs sm:text-sm text-emerald-800">
+                    Inputan Anda hari ini (<span id="formDateDisplay" class="font-semibold"></span>) :
+                    <span id="userTodayDisplay" class="font-bold text-base text-emerald-900">0</span> NIP
+                </p>
             </div>
             
             <form id="arsipForm" class="p-6 md:p-8 space-y-6">
-                <!-- Kolom Tanggal (Selalu Terbuka) -->
+                <!-- Kolom 1: Tanggal Penginputan (Selalu Terbuka / Tidak Terkunci) -->
                 <div class="space-y-2">
                     <label for="tanggal" class="block text-sm font-semibold text-gray-700">Tanggal Penginputan</label>
-                    <input type="date" id="tanggal" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-gray-50 outline-none">
+                    <input type="date" id="tanggal" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white outline-none cursor-pointer">
                     <p id="tanggalError" class="text-red-500 text-xs mt-1 hidden"></p>
                 </div>
 
-                <!-- Kolom NIP (Numerik Mode) -->
+                <!-- Kolom 2: NIP (Numerik Mode) -->
                 <div class="space-y-2">
                     <label class="block text-sm font-semibold text-gray-700">NIP (Nomor Induk Pegawai)</label>
                     <div class="flex flex-col sm:flex-row gap-3">
@@ -356,17 +128,17 @@
                     </div>
                 </div>
 
-                <!-- Kolom Instansi (Hanya Alfabet) -->
+                <!-- Kolom 3: Instansi (Khusus Alfabet/Abjad) -->
                 <div class="space-y-2">
                     <label for="instansi" class="block text-sm font-semibold text-gray-700">Instansi</label>
                     <input type="text" id="instansi" placeholder="Contoh: BKN" disabled class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100 disabled:cursor-not-allowed">
                     <p id="instansiError" class="text-red-500 text-xs mt-1 hidden"></p>
                 </div>
 
-                <!-- Kolom Lantai (Dropdown 3, 4, 5) -->
+                <!-- Kolom 4: Lantai (Dropdown 3, 4, 5) -->
                 <div class="space-y-2">
                     <label for="lantai" class="block text-sm font-semibold text-gray-700">Lantai</label>
-                    <select id="lantai" disabled class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-gray-50 outline-none disabled:bg-gray-100 disabled:cursor-not-allowed">
+                    <select id="lantai" disabled class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 bg-white outline-none disabled:bg-gray-100 disabled:text-gray-500 disabled:cursor-not-allowed">
                         <option value="" disabled selected>-- Pilih Lantai --</option>
                         <option value="3">3</option>
                         <option value="4">4</option>
@@ -375,27 +147,28 @@
                     <p id="lantaiError" class="text-red-500 text-xs mt-1 hidden"></p>
                 </div>
 
-                <!-- Kolom Rollopack (3 Digit Angka) -->
+                <!-- Kolom 5: Rollopack (3 Digit Numerik) -->
                 <div class="space-y-2">
                     <label for="rollopack" class="block text-sm font-semibold text-gray-700">Rollopack (3 Digit)</label>
-                    <input type="text" id="rollopack" inputmode="numeric" pattern="[0-9]*" disabled maxlength="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100 disabled:cursor-not-allowed">
+                    <input type="text" id="rollopack" inputmode="numeric" pattern="[0-9]*" disabled maxlength="3" placeholder="Contoh: 001" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100 disabled:cursor-not-allowed">
                     <p id="rollopackError" class="text-red-500 text-xs mt-1 hidden"></p>
                 </div>
 
-                <!-- Dynamic Fields: Lemari & Rak (Muncul setelah Rollopack 3 Digit) -->
+                <!-- Kolom 6 & 7: Lemari & Rak (1 Digit Numerik) -->
                 <div id="lemariRakContainer" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
                     <div class="space-y-2">
                         <label for="lemari" class="block text-sm font-semibold text-gray-700">Lemari (1 Digit)</label>
-                        <input type="text" id="lemari" inputmode="numeric" pattern="[0-9]*" disabled maxlength="1" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100 disabled:cursor-not-allowed">
+                        <input type="text" id="lemari" inputmode="numeric" pattern="[0-9]*" disabled maxlength="1" placeholder="Contoh: 1" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100 disabled:cursor-not-allowed">
                         <p id="lemariError" class="text-red-500 text-xs mt-1 hidden"></p>
                     </div>
                     <div class="space-y-2">
                         <label for="rak" class="block text-sm font-semibold text-gray-700">Rak (1 Digit)</label>
-                        <input type="text" id="rak" inputmode="numeric" pattern="[0-9]*" disabled maxlength="1" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100 disabled:cursor-not-allowed">
+                        <input type="text" id="rak" inputmode="numeric" pattern="[0-9]*" disabled maxlength="1" placeholder="Contoh: 2" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100 disabled:cursor-not-allowed">
                         <p id="rakError" class="text-red-500 text-xs mt-1 hidden"></p>
                     </div>
                 </div>
 
+                <!-- Tombol Aksi -->
                 <div class="pt-4 flex flex-col sm:flex-row gap-4 items-center justify-between border-t border-gray-100">
                     <button type="button" id="btnSimpan" disabled class="w-full sm:w-1/2 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-lg shadow transition-colors flex justify-center items-center disabled:opacity-50 disabled:cursor-not-allowed">
                         Simpan Data
@@ -406,22 +179,290 @@
                 </div>
             </form>
         </div>
+
+        <!-- ================================================================ -->
+        <!-- 3. HALAMAN LOGIN ADMIN                                           -->
+        <!-- ================================================================ -->
+        <div id="adminLoginView" class="hidden max-w-md mx-auto bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300">
+            <div class="bg-slate-800 px-6 py-6 text-center">
+                <h2 class="text-xl font-bold text-white tracking-wide">LOGIN ADMIN</h2>
+                <p class="text-slate-300 mt-1 text-sm">Masukkan Kredensial Administrator</p>
+            </div>
+            <div class="p-6 md:p-8 space-y-5">
+                <div class="space-y-2">
+                    <label for="adminUsername" class="block text-sm font-semibold text-gray-700">Username</label>
+                    <input type="text" id="adminUsername" placeholder="Masukkan Username" autocomplete="off" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-slate-600 focus:border-slate-600 outline-none">
+                </div>
+                <div class="space-y-2">
+                    <label for="adminPassword" class="block text-sm font-semibold text-gray-700">Password</label>
+                    <div class="relative">
+                        <input type="password" id="adminPassword" placeholder="Masukkan Password" class="w-full p-3 pr-16 border border-gray-300 rounded-lg focus:ring-2 focus:ring-slate-600 focus:border-slate-600 outline-none">
+                        <button type="button" id="toggleAdminPwd" class="absolute inset-y-0 right-0 px-3 text-xs font-semibold text-gray-500 hover:text-gray-800">
+                            Lihat
+                        </button>
+                    </div>
+                </div>
+                <p id="adminLoginError" class="text-red-600 text-xs font-medium hidden"></p>
+
+                <div class="pt-2 space-y-3">
+                    <button type="button" id="btnSubmitAdminLogin" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-semibold py-3 px-4 rounded-lg shadow transition-colors">
+                        Masuk Dashboard Admin
+                    </button>
+                    <button type="button" id="btnBackFromAdminLogin" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-2.5 px-4 rounded-lg border border-gray-300 transition-colors">
+                        Kembali
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- 4. HALAMAN KHUSUS ADMIN (FLEKSIBEL MENGIKUTI UKURAN DISPLAY)      -->
+        <!-- ================================================================ -->
+        <div id="adminView" class="hidden w-full flex-1 flex-col bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300">
+            <!-- Header Dashboard Admin -->
+            <div class="bg-slate-800 px-6 py-4 flex flex-wrap justify-between items-center gap-3 shrink-0">
+                <div>
+                    <h2 class="text-lg md:text-xl font-bold text-white tracking-wide">DASHBOARD CAPAIAN KINERJA ADMIN</h2>
+                    <p class="text-xs text-slate-300">Rekapitulasi Akumulasi Input NIP Petugas</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="btnOpenAddPetugas" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold py-2 px-3.5 rounded-lg shadow transition-colors flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+                        </svg>
+                        Tambah Petugas
+                    </button>
+                    <button type="button" id="btnEksporKinerja" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold py-2 px-3.5 rounded-lg shadow transition-colors flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        Ekspor Kinerja
+                    </button>
+                    <button type="button" id="btnLogoutAdmin" class="bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold py-2 px-3.5 rounded-lg shadow transition-colors">
+                        Keluar Admin
+                    </button>
+                </div>
+            </div>
+
+            <!-- Konten Utama Admin -->
+            <div class="p-4 sm:p-6 flex-1 flex flex-col gap-5 overflow-hidden">
+                
+                <!-- BAGIAN PALING ATAS: KARTU PODIUM 3 PETUGAS TERATAS -->
+                <div id="adminTopThreeSection" class="bg-gradient-to-br from-slate-50 via-amber-50/30 to-slate-100 border border-slate-200 rounded-xl p-4 sm:p-5 shrink-0">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-xs sm:text-sm font-bold text-slate-700 uppercase tracking-wider flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-amber-500" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                            </svg>
+                            Peringkat 3 Petugas dengan Input NIP Terbanyak
+                        </h3>
+                        <span class="text-[11px] text-slate-500 hidden sm:inline">Berdasarkan rentang tanggal aktif</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 items-end">
+                        <!-- PERINGKAT #2 (KIRI - TROFI PERAK) -->
+                        <div class="order-2 md:order-1 bg-white border-2 border-slate-300 rounded-xl p-3.5 sm:p-4 shadow-sm flex flex-col items-center text-center relative transition-transform hover:-translate-y-0.5">
+                            <div class="flex items-center justify-center gap-1.5 bg-slate-100 border border-slate-300 text-slate-700 px-3 py-1 rounded-full mb-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-500" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M5 3h14v2h-1v3.28A6.993 6.993 0 0113 14.9V18h4v3H7v-3h4v-3.1a6.993 6.993 0 01-5-6.62V5H5V3zm3 2v3.28A5.002 5.002 0 0012 13a5.002 5.002 0 004-4.72V5H8zM2 5h2v3a3 3 0 01-2-2.83V5zm18 0h2v.17A3 3 0 0120 8V5z"/>
+                                </svg>
+                                <span class="text-xs font-extrabold tracking-wide">#2</span>
+                            </div>
+                            <p id="top2Name" class="text-xs sm:text-sm font-bold text-gray-800 line-clamp-1">-</p>
+                            <p id="top2Mentor" class="text-[11px] text-slate-500 font-medium mt-0.5">Mentor : -</p>
+                            <div class="mt-2 bg-slate-100 px-3 py-1 rounded-lg">
+                                <span id="top2Count" class="text-sm sm:text-base font-extrabold text-slate-700">0 NIP</span>
+                            </div>
+                        </div>
+
+                        <!-- PERINGKAT #1 (TENGAH - TROFI EMAS) -->
+                        <div class="order-1 md:order-2 bg-gradient-to-b from-amber-50 to-white border-2 border-amber-400 rounded-xl p-4 sm:p-5 shadow-md flex flex-col items-center text-center relative md:pb-6 transition-transform hover:-translate-y-0.5">
+                            <div class="flex items-center justify-center gap-1.5 bg-amber-100 border border-amber-300 text-amber-800 px-3.5 py-1 rounded-full mb-2.5 shadow-xs">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-amber-500" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M5 3h14v2h-1v3.28A6.993 6.993 0 0113 14.9V18h4v3H7v-3h4v-3.1a6.993 6.993 0 01-5-6.62V5H5V3zm3 2v3.28A5.002 5.002 0 0012 13a5.002 5.002 0 004-4.72V5H8zM2 5h2v3a3 3 0 01-2-2.83V5zm18 0h2v.17A3 3 0 0120 8V5z"/>
+                                </svg>
+                                <span class="text-sm font-extrabold tracking-wide">#1</span>
+                            </div>
+                            <p id="top1Name" class="text-sm sm:text-base font-extrabold text-gray-900 line-clamp-1">-</p>
+                            <p id="top1Mentor" class="text-xs text-amber-800/80 font-semibold mt-0.5">Mentor : -</p>
+                            <div class="mt-2.5 bg-amber-100/80 border border-amber-200 px-4 py-1.5 rounded-lg">
+                                <span id="top1Count" class="text-base sm:text-lg font-extrabold text-amber-900">0 NIP</span>
+                            </div>
+                        </div>
+
+                        <!-- PERINGKAT #3 (KANAN - TROFI PERUNGGU) -->
+                        <div class="order-3 md:order-3 bg-white border-2 border-orange-300 rounded-xl p-3.5 sm:p-4 shadow-sm flex flex-col items-center text-center relative transition-transform hover:-translate-y-0.5">
+                            <div class="flex items-center justify-center gap-1.5 bg-orange-50 border border-orange-300 text-orange-800 px-3 py-1 rounded-full mb-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-600" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M5 3h14v2h-1v3.28A6.993 6.993 0 0113 14.9V18h4v3H7v-3h4v-3.1a6.993 6.993 0 01-5-6.62V5H5V3zm3 2v3.28A5.002 5.002 0 0012 13a5.002 5.002 0 004-4.72V5H8zM2 5h2v3a3 3 0 01-2-2.83V5zm18 0h2v.17A3 3 0 0120 8V5z"/>
+                                </svg>
+                                <span class="text-xs font-extrabold tracking-wide">#3</span>
+                            </div>
+                            <p id="top3Name" class="text-xs sm:text-sm font-bold text-gray-800 line-clamp-1">-</p>
+                            <p id="top3Mentor" class="text-[11px] text-orange-800/75 font-medium mt-0.5">Mentor : -</p>
+                            <div class="mt-2 bg-orange-50 px-3 py-1 rounded-lg">
+                                <span id="top3Count" class="text-sm sm:text-base font-extrabold text-orange-800">0 NIP</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANEL FILTER & SORTIR DATA KINERJA -->
+                <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 space-y-3 shrink-0">
+                    <h3 class="text-xs sm:text-sm font-bold text-gray-700 uppercase tracking-wider">Filter &amp; Sortir Data Kinerja</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+                        <div class="lg:col-span-2 space-y-1">
+                            <label for="adminStartDate" class="block text-xs font-semibold text-gray-600">Tanggal Mulai</label>
+                            <input type="date" id="adminStartDate" class="w-full p-2.5 text-sm border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div class="lg:col-span-2 space-y-1">
+                            <label for="adminEndDate" class="block text-xs font-semibold text-gray-600">Tanggal Akhir</label>
+                            <input type="date" id="adminEndDate" class="w-full p-2.5 text-sm border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div class="lg:col-span-3 space-y-1">
+                            <label for="adminFilterPetugas" class="block text-xs font-semibold text-gray-600">Nama Petugas</label>
+                            <select id="adminFilterPetugas" class="w-full p-2.5 text-sm border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-blue-500 outline-none cursor-pointer">
+                                <option value="">Semua Petugas</option>
+                            </select>
+                        </div>
+                        <div class="lg:col-span-3 space-y-1">
+                            <label for="adminSortOrder" class="block text-xs font-semibold text-gray-600">Urutkan Data</label>
+                            <select id="adminSortOrder" class="w-full p-2.5 text-sm border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-blue-500 outline-none cursor-pointer">
+                                <option value="nama_asc">Nama Petugas (A - Z)</option>
+                                <option value="jumlah_desc">Jumlah NIP Terbanyak</option>
+                                <option value="jumlah_asc">Jumlah NIP Terdikit</option>
+                            </select>
+                        </div>
+                        <div class="lg:col-span-2 flex gap-2">
+                            <button type="button" id="btnFilterAdmin" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-2.5 px-3 rounded-lg shadow transition-colors">
+                                Terapkan
+                            </button>
+                            <button type="button" id="btnResetFilterAdmin" class="bg-white hover:bg-gray-100 text-gray-700 text-sm font-semibold py-2.5 px-3 rounded-lg border border-gray-300 transition-colors">
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INFO STATUS FILTER AKTIF -->
+                <div class="flex flex-wrap justify-between items-center gap-2 text-xs text-gray-600 shrink-0">
+                    <div>
+                        Periode: <span id="adminPeriodLabel" class="font-semibold text-gray-800">Semua Tanggal</span>
+                        <span class="mx-1.5 text-gray-300">|</span>
+                        Petugas: <span id="adminPetugasLabel" class="font-semibold text-gray-800">Semua Petugas</span>
+                    </div>
+                    <div>
+                        Urutan: <span id="adminSortLabel" class="font-semibold text-gray-800">Nama Petugas (A - Z)</span>
+                    </div>
+                </div>
+
+                <!-- TABEL CAPAIAN KINERJA PETUGAS (FLEKSIBEL MENGISI SISA TINGGI LAYAR) -->
+                <div class="flex-1 min-h-[220px] overflow-auto border border-gray-200 rounded-xl shadow-xs">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-slate-100 sticky top-0 z-10">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider w-14">No</th>
+                                <th class="px-4 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Nama Petugas</th>
+                                <th class="px-4 py-3 text-right text-xs font-bold text-gray-700 uppercase tracking-wider">Jumlah NIP Diinput</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminKinerjaBody" class="bg-white divide-y divide-gray-200 text-sm">
+                            <tr>
+                                <td colspan="3" class="px-4 py-8 text-center text-gray-500">Memuat data kinerja...</td>
+                            </tr>
+                        </tbody>
+                        <tfoot class="bg-blue-50 font-bold text-blue-900 sticky bottom-0 z-10 border-t-2 border-blue-200">
+                            <tr>
+                                <td colspan="2" class="px-4 py-3 text-right text-sm">Total Akumulasi NIP</td>
+                                <td id="adminTotalNip" class="px-4 py-3 text-right text-base">0</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ==================================================================== -->
+    <!-- MODAL TAMBAH NAMA PETUGAS BARU (KHUSUS ADMIN)                        -->
+    <!-- ==================================================================== -->
+    <div id="addPetugasModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+        <div class="bg-white rounded-xl shadow-xl max-w-md w-full overflow-hidden">
+            <div class="bg-blue-600 px-6 py-4">
+                <h3 class="text-lg font-bold text-white">Tambah Nama Petugas Baru</h3>
+                <p class="text-xs text-blue-100 mt-0.5">Petugas baru akan otomatis muncul di halaman login user</p>
+            </div>
+            <div class="p-6 space-y-4">
+                <div class="space-y-2">
+                    <label for="newPetugasName" class="block text-sm font-semibold text-gray-700">Nama Lengkap Petugas</label>
+                    <input type="text" id="newPetugasName" placeholder="Contoh: Budi Santoso" autocomplete="off" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+                    <p id="addPetugasError" class="text-red-500 text-xs hidden"></p>
+                </div>
+                <div class="flex justify-end gap-3 pt-2 border-t border-gray-100">
+                    <button type="button" id="btnCancelAddPetugas" class="px-4 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-semibold rounded-lg border border-gray-300 transition-colors">
+                        Batal
+                    </button>
+                    <button type="button" id="btnSaveNewPetugas" class="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg shadow transition-colors">
+                        Simpan Petugas
+                    </button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script>
         // ====================================================================
-        // KONFIGURASI API (Tempel URL Web App dari Google Apps Script di sini)
+        // KONFIGURASI API (Tempel URL Web App /exec dari Google Apps Script)
         // ====================================================================
         const GOOGLE_WEB_APP_URL = "";
         // ====================================================================
 
-        // Mengunci fitur klik kanan di seluruh halaman
+        // Mengunci fitur klik kanan di seluruh sistem
         document.addEventListener('contextmenu', function(e) {
             e.preventDefault();
         });
 
         document.addEventListener('DOMContentLoaded', () => {
+            // Daftar 8 Petugas Khusus yang Ditampilkan di Halaman Admin
+            const ADMIN_ALLOWED_PETUGAS = [
+                "BELLA YUSTIKA TUTIK SUNDARI",
+                "BINTANG ASHARA BELA",
+                "PANDU ARI PRAMUDYA",
+                "RADITHYA AKMAL AL JALAL",
+                "SUSI SUSANTI",
+                "SYABRINA OCTAVIANI",
+                "SYAFINA KINAYA AMELIA",
+                "SYAFRIZAL"
+            ];
+
+            // Pemetaan Mentor Khusus untuk Kartu Podium Admin
+            const ADMIN_PETUGAS_MENTOR = {
+                "BELLA YUSTIKA TUTIK SUNDARI": "Vita Arieska",
+                "BINTANG ASHARA BELA": "Vita Arieska",
+                "PANDU ARI PRAMUDYA": "Edward Sampe Sangap",
+                "RADITHYA AKMAL AL JALAL": "Edward Sampe Sangap",
+                "SUSI SUSANTI": "Azhar Al-Khadhi",
+                "SYABRINA OCTAVIANI": "Azhar Al-Khadhi",
+                "SYAFINA KINAYA AMELIA": "Azhar Al-Khadhi",
+                "SYAFRIZAL": "Azhar Al-Khadhi"
+            };
+
+            // Daftar Default Petugas untuk Halaman Utama (Urut Abjad)
+            let daftarPetugasList = [
+                "Alfira Risty Elmagita",
+                "Anggi Bhimantara",
+                "Edward Sampe Sangap",
+                "Erika",
+                "Ifal Putra",
+                "Razanita Mayana Saragih",
+                "Riyandi Darmawan Putra",
+                "Saffa Dwi Ryanto"
+            ];
+
             let currentUser = "";
+
+            // Referensi Elemen Form & UI
             const form = document.getElementById('arsipForm');
             const tanggalInput = document.getElementById('tanggal');
             const nipType = document.getElementById('jenisNip');
@@ -439,33 +480,84 @@
             const adminFilterPetugas = document.getElementById('adminFilterPetugas');
             const adminSortOrder = document.getElementById('adminSortOrder');
 
-            // Daftar petugas default untuk dropdown login halaman utama (urut abjad)
-            let daftarPetugasList = [
-                "BELLA YUSTIKA TUTIK SUNDARI",
-                "BINTANG ASHARA BELA",
-                "PANDU ARI PRAMUDYA",
-                "RADITHYA AKMAL AL JALAL",
-                "SUSI SUSANTI",
-                "SYABRINA OCTAVIANI",
-                "SYAFINA KINAYA AMELIA",
-                "SYAFRIZAL"
-            ];
+            // Helper untuk mendapatkan label mentor pada kartu podium
+            function getMentorLabel(namaPetugas) {
+                if (!namaPetugas || namaPetugas === '-') return 'Mentor : -';
+                const mentor = ADMIN_PETUGAS_MENTOR[String(namaPetugas).trim().toUpperCase()];
+                return mentor ? `Mentor : ${mentor}` : 'Mentor : -';
+            }
 
-            // Daftar petugas khusus yang ditampilkan pada halaman Admin (capaian kinerja & filter)
-            const ADMIN_ALLOWED_PETUGAS = [
-                "BELLA YUSTIKA TUTIK SUNDARI",
-                "BINTANG ASHARA BELA",
-                "PANDU ARI PRAMUDYA",
-                "RADITHYA AKMAL AL JALAL",
-                "SUSI SUSANTI",
-                "SYABRINA OCTAVIANI",
-                "SYAFINA KINAYA AMELIA",
-                "SYAFRIZAL"
-            ].sort((a, b) => a.localeCompare(b, 'id'));
+            // --- Merender Kartu Podium 3 Petugas Teratas ---
+            function renderAdminTopThree(rekapList) {
+                const sortedByTop = [...rekapList].sort((a, b) => {
+                    if (b.jumlah !== a.jumlah) return b.jumlah - a.jumlah;
+                    return a.nama.localeCompare(b.nama, 'id');
+                });
 
-            // --- Mengisi Dropdown Filter Petugas Khusus Admin ---
-            function renderAdminFilterPetugasDropdown() {
-                const prevAdminFilterVal = adminFilterPetugas.value;
+                const first = sortedByTop[0] || { nama: '-', jumlah: 0 };
+                const second = sortedByTop[1] || { nama: '-', jumlah: 0 };
+                const third = sortedByTop[2] || { nama: '-', jumlah: 0 };
+
+                document.getElementById('top1Name').textContent = first.nama;
+                document.getElementById('top1Mentor').textContent = getMentorLabel(first.nama);
+                document.getElementById('top1Count').textContent = `${first.jumlah} NIP`;
+
+                document.getElementById('top2Name').textContent = second.nama;
+                document.getElementById('top2Mentor').textContent = getMentorLabel(second.nama);
+                document.getElementById('top2Count').textContent = `${second.jumlah} NIP`;
+
+                document.getElementById('top3Name').textContent = third.nama;
+                document.getElementById('top3Mentor').textContent = getMentorLabel(third.nama);
+                document.getElementById('top3Count').textContent = `${third.jumlah} NIP`;
+            }
+
+            // --- Menampilkan Tanggal Hari Ini ---
+            const dateOptions = { day: 'numeric', month: 'long', year: 'numeric' };
+            const todayStr = new Date().toLocaleDateString('id-ID', dateOptions);
+            document.getElementById('currentDateDisplay').textContent = todayStr;
+            document.getElementById('formDateDisplay').textContent = todayStr;
+
+            function getTodayISODate() {
+                const now = new Date();
+                const yyyy = now.getFullYear();
+                const mm = String(now.getMonth() + 1).padStart(2, '0');
+                const dd = String(now.getDate()).padStart(2, '0');
+                return `${yyyy}-${mm}-${dd}`;
+            }
+
+            function formatTanggalIndo(isoDateStr) {
+                if (!isoDateStr) return '';
+                const parts = isoDateStr.split('-');
+                if (parts.length !== 3) return isoDateStr;
+                const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+                if (isNaN(d.getTime())) return isoDateStr;
+                return d.toLocaleDateString('id-ID', dateOptions);
+            }
+
+            // Set default tanggal penginputan ke hari ini (kolom tetap terbuka dan bebas diubah)
+            tanggalInput.value = getTodayISODate();
+
+            // --- Merender Dropdown Petugas Halaman Utama & Filter Admin ---
+            function renderPetugasDropdowns(list) {
+                if (Array.isArray(list) && list.length > 0) {
+                    const uniqueSorted = [...new Set(list.map(n => String(n).trim()).filter(Boolean))]
+                        .sort((a, b) => a.localeCompare(b, 'id'));
+                    daftarPetugasList = uniqueSorted;
+                }
+
+                const prevUserVal = userDropdown.value;
+                userDropdown.innerHTML = '<option value="" disabled selected>-- Pilih Nama Anda --</option>';
+                daftarPetugasList.forEach(nama => {
+                    const opt = document.createElement('option');
+                    opt.value = nama;
+                    opt.textContent = nama;
+                    userDropdown.appendChild(opt);
+                });
+                if (prevUserVal && daftarPetugasList.includes(prevUserVal)) {
+                    userDropdown.value = prevUserVal;
+                }
+
+                const prevFilterVal = adminFilterPetugas.value;
                 adminFilterPetugas.innerHTML = '<option value="">Semua Petugas</option>';
                 ADMIN_ALLOWED_PETUGAS.forEach(nama => {
                     const opt = document.createElement('option');
@@ -473,35 +565,14 @@
                     opt.textContent = nama;
                     adminFilterPetugas.appendChild(opt);
                 });
-                if (prevAdminFilterVal && ADMIN_ALLOWED_PETUGAS.includes(prevAdminFilterVal)) {
-                    adminFilterPetugas.value = prevAdminFilterVal;
+                if (prevFilterVal && ADMIN_ALLOWED_PETUGAS.includes(prevFilterVal)) {
+                    adminFilterPetugas.value = prevFilterVal;
                 }
             }
 
-            // --- Mengisi Dropdown Nama Petugas (Halaman Utama & Filter Admin) ---
-            function renderPetugasDropdowns(list) {
-                const sorted = [...list].sort((a, b) => a.localeCompare(b, 'id'));
-                daftarPetugasList = sorted;
-
-                // 1. Dropdown Halaman Utama
-                const prevUserVal = userDropdown.value;
-                userDropdown.innerHTML = '<option value="" disabled selected>-- Pilih Nama Anda --</option>';
-                sorted.forEach(nama => {
-                    const opt = document.createElement('option');
-                    opt.value = nama;
-                    opt.textContent = nama;
-                    userDropdown.appendChild(opt);
-                });
-                if (prevUserVal && sorted.includes(prevUserVal)) {
-                    userDropdown.value = prevUserVal;
-                }
-
-                // 2. Dropdown Filter Admin (hanya 8 petugas yang ditentukan)
-                renderAdminFilterPetugasDropdown();
-            }
-
-            // --- Memuat Daftar Petugas Terbaru dari Server ---
             function loadDaftarPetugas() {
+                renderPetugasDropdowns(daftarPetugasList);
+
                 if (typeof google !== 'undefined' && google.script && google.script.run) {
                     google.script.run
                         .withSuccessHandler(function(list) {
@@ -514,7 +585,7 @@
                     fetch(GOOGLE_WEB_APP_URL + "?action=getPetugas")
                         .then(res => res.json())
                         .then(data => {
-                            if (data.status === 'success' && Array.isArray(data.petugasList) && data.petugasList.length > 0) {
+                            if (data.status === 'success' && Array.isArray(data.petugasList)) {
                                 renderPetugasDropdowns(data.petugasList);
                             }
                         })
@@ -522,22 +593,16 @@
                 }
             }
 
-            // Inisialisasi dropdown langsung saat halaman dibuka, lalu sinkronkan dengan server
-            renderPetugasDropdowns(daftarPetugasList);
-            loadDaftarPetugas();
-
-            // --- Menampilkan Tanggal Hari Ini di Banner ---
-            const dateOptions = { day: 'numeric', month: 'long', year: 'numeric' };
-            const todayStr = new Date().toLocaleDateString('id-ID', dateOptions);
-            document.getElementById('currentDateDisplay').textContent = todayStr;
-            document.getElementById('formDateDisplay').textContent = todayStr;
-
-            // --- Memuat Total Kinerja NIP Keseluruhan ---
+            // --- Memuat Total Kinerja Keseluruhan (Halaman Utama) ---
             function loadTotalKinerja() {
+                const totalEl = document.getElementById('totalKinerjaDisplay');
                 if (typeof google !== 'undefined' && google.script && google.script.run) {
                     google.script.run
                         .withSuccessHandler(function(total) {
-                            document.getElementById('totalKinerjaDisplay').textContent = total;
+                            totalEl.textContent = total;
+                        })
+                        .withFailureHandler(function() {
+                            totalEl.textContent = "-";
                         })
                         .getTotalKinerja();
                 } else if (GOOGLE_WEB_APP_URL !== "") {
@@ -545,18 +610,17 @@
                         .then(res => res.json())
                         .then(data => {
                             if (data.status === 'success') {
-                                document.getElementById('totalKinerjaDisplay').textContent = data.total;
+                                totalEl.textContent = data.total;
                             }
                         })
                         .catch(() => {
-                            document.getElementById('totalKinerjaDisplay').textContent = "-";
+                            totalEl.textContent = "-";
                         });
                 } else {
-                    document.getElementById('totalKinerjaDisplay').textContent = "0";
+                    totalEl.textContent = "0";
                 }
             }
 
-            // --- Update UI Total Kinerja Keseluruhan Pasca Penyimpanan ---
             function updateTotalKinerjaUI() {
                 const totalEl = document.getElementById('totalKinerjaDisplay');
                 const currentVal = parseInt(totalEl.textContent, 10);
@@ -565,7 +629,7 @@
                 }
             }
 
-            // --- Memuat Jumlah NIP User Hari Ini ---
+            // --- Memuat Jumlah NIP Hari Ini Milik Petugas Aktif ---
             function loadTodayKinerja(petugas) {
                 const userTodayEl = document.getElementById('userTodayDisplay');
                 userTodayEl.textContent = "Memuat...";
@@ -573,10 +637,10 @@
                 if (typeof google !== 'undefined' && google.script && google.script.run) {
                     google.script.run
                         .withSuccessHandler(function(stats) {
-                            userTodayEl.textContent = stats.userHariIni;
+                            userTodayEl.textContent = (stats && typeof stats.userHariIni === 'number') ? stats.userHariIni : 0;
                         })
                         .withFailureHandler(function() {
-                            userTodayEl.textContent = "-";
+                            userTodayEl.textContent = "0";
                         })
                         .getKinerjaHariIni(petugas);
                 } else if (GOOGLE_WEB_APP_URL !== "") {
@@ -584,67 +648,73 @@
                         .then(res => res.json())
                         .then(data => {
                             if (data.status === 'success') {
-                                userTodayEl.textContent = data.userHariIni;
+                                userTodayEl.textContent = data.userHariIni || 0;
+                            } else {
+                                userTodayEl.textContent = "0";
                             }
                         })
                         .catch(() => {
-                            userTodayEl.textContent = "-";
+                            userTodayEl.textContent = "0";
                         });
                 } else {
                     userTodayEl.textContent = "0";
                 }
             }
 
-            // --- Update UI Jumlah NIP User Hari Ini Pasca Penyimpanan ---
             function updateTodayKinerjaUI() {
                 const userTodayEl = document.getElementById('userTodayDisplay');
-                const currentUserVal = parseInt(userTodayEl.textContent, 10);
-                if (!isNaN(currentUserVal)) {
-                    userTodayEl.textContent = currentUserVal + 1;
+                const currentVal = parseInt(userTodayEl.textContent, 10);
+                if (!isNaN(currentVal)) {
+                    userTodayEl.textContent = currentVal + 1;
+                } else {
+                    userTodayEl.textContent = "1";
                 }
             }
-            
-            loadTotalKinerja();
 
-            // ================================================================
-            // LOGIKA LOGIN & DASHBOARD ADMIN
-            // ================================================================
-            const ADMIN_CRED_USER = "Admin";
-            const ADMIN_CRED_PASS = "wovendream";
-            let rawAdminRekapCache = [];
-            let adminKinerjaCache = [];
-            let adminTotalCache = 0;
-
-            // Mengatur mode tampilan layar penuh/luas saat halaman khusus Admin dibuka atau ditutup
-            function setAdminFullscreenMode(isAdminActive) {
+            // --- Mode Layar Penuh Fleksibel Khusus Admin ---
+            function setAdminFullscreenMode(isAdmin) {
                 const appBody = document.getElementById('appBody');
                 const mainContainer = document.getElementById('mainContainer');
                 const adminView = document.getElementById('adminView');
 
-                if (isAdminActive) {
-                    appBody.classList.remove('p-4', 'md:p-8', 'items-center');
-                    appBody.classList.add('p-2', 'sm:p-4', 'md:p-6', 'items-stretch');
+                if (isAdmin) {
+                    appBody.classList.remove('items-center', 'justify-center', 'p-4', 'md:p-8');
+                    appBody.classList.add('p-2', 'sm:p-4', 'md:p-6', 'flex-col');
                     mainContainer.classList.remove('max-w-4xl');
-                    mainContainer.classList.add('max-w-full', 'flex', 'flex-col');
+                    mainContainer.classList.add('max-w-full', 'flex-1', 'flex', 'flex-col');
                     adminView.classList.remove('hidden');
                     adminView.classList.add('flex');
                 } else {
-                    adminView.classList.add('hidden');
                     adminView.classList.remove('flex');
-                    mainContainer.classList.remove('max-w-full', 'flex', 'flex-col');
+                    adminView.classList.add('hidden');
+                    mainContainer.classList.remove('max-w-full', 'flex-1', 'flex', 'flex-col');
                     mainContainer.classList.add('max-w-4xl');
-                    appBody.classList.remove('p-2', 'sm:p-4', 'md:p-6', 'items-stretch');
-                    appBody.classList.add('p-4', 'md:p-8', 'items-center');
+                    appBody.classList.remove('p-2', 'sm:p-4', 'md:p-6', 'flex-col');
+                    appBody.classList.add('p-4', 'md:p-8', 'items-center', 'justify-center');
                 }
             }
 
+            // ================================================================
+            // LOGIKA LOGIN & DASHBOARD ADMIN
+            // ================================================================
+            let rawAdminRekapCache = [];
+            let adminKinerjaCache = [];
+            let adminTotalCache = 0;
+
+            const adminUsernameInput = document.getElementById('adminUsername');
+            const adminPasswordInput = document.getElementById('adminPassword');
+            const adminLoginError = document.getElementById('adminLoginError');
+            const toggleAdminPwdBtn = document.getElementById('toggleAdminPwd');
+
             document.getElementById('btnLoginAdmin').addEventListener('click', () => {
-                document.getElementById('adminUsername').value = "";
-                document.getElementById('adminPassword').value = "";
-                document.getElementById('adminLoginError').classList.add('hidden');
+                adminUsernameInput.value = '';
+                adminPasswordInput.value = '';
+                adminPasswordInput.type = 'password';
+                toggleAdminPwdBtn.textContent = 'Lihat';
+                adminLoginError.classList.add('hidden');
                 document.getElementById('loginView').classList.add('hidden');
                 document.getElementById('adminLoginView').classList.remove('hidden');
-                document.getElementById('adminUsername').focus();
+                adminUsernameInput.focus();
             });
 
             document.getElementById('btnBackFromAdminLogin').addEventListener('click', () => {
@@ -652,45 +722,42 @@
                 document.getElementById('loginView').classList.remove('hidden');
             });
 
-            document.getElementById('toggleAdminPwd').addEventListener('click', function() {
-                const pwdInput = document.getElementById('adminPassword');
-                if (pwdInput.type === 'password') {
-                    pwdInput.type = 'text';
-                    this.textContent = 'Sembunyikan';
+            toggleAdminPwdBtn.addEventListener('click', () => {
+                if (adminPasswordInput.type === 'password') {
+                    adminPasswordInput.type = 'text';
+                    toggleAdminPwdBtn.textContent = 'Sembunyikan';
                 } else {
-                    pwdInput.type = 'password';
-                    this.textContent = 'Lihat';
+                    adminPasswordInput.type = 'password';
+                    toggleAdminPwdBtn.textContent = 'Lihat';
                 }
             });
 
-            function handleAdminLogin() {
-                const usernameVal = document.getElementById('adminUsername').value.trim();
-                const passwordVal = document.getElementById('adminPassword').value;
-                const errEl = document.getElementById('adminLoginError');
+            function handleAdminLoginSubmit() {
+                const username = adminUsernameInput.value.trim();
+                const password = adminPasswordInput.value;
 
-                if (usernameVal === ADMIN_CRED_USER && passwordVal === ADMIN_CRED_PASS) {
-                    errEl.classList.add('hidden');
+                if (username === 'Admin' && password === 'wovendream') {
+                    adminLoginError.classList.add('hidden');
                     document.getElementById('adminLoginView').classList.add('hidden');
                     setAdminFullscreenMode(true);
-                    document.getElementById('adminStartDate').value = "";
-                    document.getElementById('adminEndDate').value = "";
-                    adminFilterPetugas.value = "";
-                    adminSortOrder.value = "nama_asc";
+                    document.getElementById('adminStartDate').value = '';
+                    document.getElementById('adminEndDate').value = '';
+                    adminFilterPetugas.value = '';
+                    adminSortOrder.value = 'nama_asc';
                     showNotification('Login Admin berhasil!', 'success');
-                    loadAdminKinerja("", "", "");
+                    loadAdminKinerja('', '', '');
                 } else {
-                    errEl.textContent = "Username atau Password Admin salah!";
-                    errEl.classList.remove('hidden');
-                    showNotification('Username atau Password salah!', 'error');
+                    adminLoginError.textContent = 'Username atau Password Admin salah!';
+                    adminLoginError.classList.remove('hidden');
                 }
             }
 
-            document.getElementById('btnSubmitAdminLogin').addEventListener('click', handleAdminLogin);
-            ['adminUsername', 'adminPassword'].forEach(id => {
-                document.getElementById(id).addEventListener('keydown', (e) => {
+            document.getElementById('btnSubmitAdminLogin').addEventListener('click', handleAdminLoginSubmit);
+            [adminUsernameInput, adminPasswordInput].forEach(el => {
+                el.addEventListener('keydown', (e) => {
                     if (e.key === 'Enter') {
                         e.preventDefault();
-                        handleAdminLogin();
+                        handleAdminLoginSubmit();
                     }
                 });
             });
@@ -699,59 +766,32 @@
                 setAdminFullscreenMode(false);
                 document.getElementById('loginView').classList.remove('hidden');
                 loadTotalKinerja();
-                loadDaftarPetugas();
             });
 
-            // Format label tanggal untuk tampilan periode Admin
-            function formatTanggalIndo(isoDate) {
-                if (!isoDate) return "";
-                const parts = isoDate.split('-');
-                if (parts.length !== 3) return isoDate;
-                const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-                return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
-            }
-
-            // --- Merender Kartu Podium Top 3 Petugas (Kiri: #2 Perak, Tengah: #1 Emas, Kanan: #3 Perunggu) ---
-            function renderAdminTopThree(allList) {
-                const ranked = [...allList].sort((a, b) => {
-                    if (b.jumlah !== a.jumlah) return b.jumlah - a.jumlah;
-                    return a.nama.localeCompare(b.nama, 'id');
-                });
-
-                const first = ranked[0] || { nama: '-', jumlah: 0 };
-                const second = ranked[1] || { nama: '-', jumlah: 0 };
-                const third = ranked[2] || { nama: '-', jumlah: 0 };
-
-                document.getElementById('top1Name').textContent = first.nama;
-                document.getElementById('top1Count').textContent = `${first.jumlah} NIP`;
-
-                document.getElementById('top2Name').textContent = second.nama;
-                document.getElementById('top2Count').textContent = `${second.jumlah} NIP`;
-
-                document.getElementById('top3Name').textContent = third.nama;
-                document.getElementById('top3Count').textContent = `${third.jumlah} NIP`;
-            }
-
-            // --- Merender Tabel Kinerja Admin sesuai Filter Nama Petugas & Opsi Sortir ---
+            // --- Merender Tabel Rincian Kinerja Admin sesuai Filter & Sortir ---
             function renderAdminTable() {
                 const tbody = document.getElementById('adminKinerjaBody');
                 const totalEl = document.getElementById('adminTotalNip');
-                const selectedPetugas = adminFilterPetugas.value;
+                const petugasLabel = document.getElementById('adminPetugasLabel');
+                const sortLabel = document.getElementById('adminSortLabel');
+
+                const filterPetugas = adminFilterPetugas.value;
                 const sortMode = adminSortOrder.value;
 
-                // Update label sortir aktif
-                const sortTextMap = {
-                    'nama_asc': 'Nama Petugas (A - Z)',
-                    'jumlah_desc': 'Jumlah NIP Terbanyak',
-                    'jumlah_asc': 'Jumlah NIP Paling Sedikit'
-                };
-                document.getElementById('adminSortLabel').textContent = sortTextMap[sortMode] || 'Nama Petugas (A - Z)';
-
-                // 1. Terapkan filter nama petugas pada data mentah
-                let filteredList = [...rawAdminRekapCache];
-                if (selectedPetugas) {
-                    filteredList = filteredList.filter(item => item.nama.toUpperCase() === selectedPetugas.toUpperCase());
+                petugasLabel.textContent = filterPetugas ? filterPetugas : 'Semua Petugas';
+                if (sortMode === 'jumlah_desc') {
+                    sortLabel.textContent = 'Jumlah NIP Terbanyak';
+                } else if (sortMode === 'jumlah_asc') {
+                    sortLabel.textContent = 'Jumlah NIP Terdikit';
+                } else {
+                    sortLabel.textContent = 'Nama Petugas (A - Z)';
                 }
+
+                // 1. Terapkan filter nama petugas
+                let filteredList = rawAdminRekapCache.filter(item => {
+                    if (!filterPetugas) return true;
+                    return item.nama.toUpperCase() === filterPetugas.toUpperCase();
+                });
 
                 // 2. Terapkan pengurutan data sesuai pilihan menu sortir
                 if (sortMode === 'jumlah_desc') {
@@ -768,39 +808,32 @@
                     filteredList.sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
                 }
 
-                // Simpan hasil tersaring & tersortir ke cache untuk keperluan Ekspor Excel
                 adminKinerjaCache = filteredList;
-                adminTotalCache = filteredList.reduce((acc, item) => acc + Number(item.jumlah || 0), 0);
+                adminTotalCache = filteredList.reduce((acc, item) => acc + (Number(item.jumlah) || 0), 0);
 
-                // Render baris tabel
                 tbody.innerHTML = '';
                 if (filteredList.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="3" class="px-4 py-6 text-center text-gray-500">Tidak ada data kinerja pada filter yang dipilih.</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="3" class="px-4 py-8 text-center text-gray-500">Tidak ada data kinerja pada kriteria ini.</td></tr>';
                 } else {
-                    filteredList.forEach((item, idx) => {
+                    filteredList.forEach((row, idx) => {
                         const tr = document.createElement('tr');
-                        tr.className = "hover:bg-gray-50 transition-colors";
+                        tr.className = 'hover:bg-gray-50 transition-colors';
                         tr.innerHTML = `
-                            <td class="px-4 py-3 whitespace-nowrap text-gray-600">${idx + 1}</td>
-                            <td class="px-4 py-3 font-medium text-gray-900">${item.nama}</td>
-                            <td class="px-4 py-3 whitespace-nowrap text-right font-semibold text-blue-700">${item.jumlah} NIP</td>
+                            <td class="px-4 py-3 text-gray-600">${idx + 1}</td>
+                            <td class="px-4 py-3 font-medium text-gray-900">${row.nama}</td>
+                            <td class="px-4 py-3 text-right font-bold text-blue-700">${row.jumlah}</td>
                         `;
                         tbody.appendChild(tr);
                     });
                 }
 
-                totalEl.textContent = `${adminTotalCache} NIP`;
+                totalEl.textContent = adminTotalCache;
             }
 
-            // --- Memuat Data Capaian Kinerja Petugas (Hanya 8 Petugas Terdaftar) ---
-            function loadAdminKinerja(startDate, endDate, filterPetugas) {
+            // --- Memuat Data Capaian Kinerja dari Backend ---
+            function loadAdminKinerja(startDate, endDate) {
                 const tbody = document.getElementById('adminKinerjaBody');
-                const totalEl = document.getElementById('adminTotalNip');
                 const periodLabel = document.getElementById('adminPeriodLabel');
-                const petugasLabel = document.getElementById('adminPetugasLabel');
-
-                tbody.innerHTML = '<tr><td colspan="3" class="px-4 py-6 text-center text-gray-500">Memuat data kinerja...</td></tr>';
-                totalEl.textContent = "...";
 
                 if (startDate && endDate) {
                     periodLabel.textContent = `${formatTanggalIndo(startDate)} s/d ${formatTanggalIndo(endDate)}`;
@@ -809,218 +842,78 @@
                 } else if (endDate) {
                     periodLabel.textContent = `Sampai ${formatTanggalIndo(endDate)}`;
                 } else {
-                    periodLabel.textContent = "Semua Waktu";
+                    periodLabel.textContent = 'Semua Tanggal';
                 }
 
-                petugasLabel.textContent = filterPetugas ? filterPetugas : "Semua Petugas";
+                tbody.innerHTML = '<tr><td colspan="3" class="px-4 py-8 text-center text-gray-500">Memuat data kinerja...</td></tr>';
 
-                function applyRekapData(rawList) {
-                    const allowedUpper = ADMIN_ALLOWED_PETUGAS.map(n => n.toUpperCase());
-                    const mapCounts = {};
-                    ADMIN_ALLOWED_PETUGAS.forEach(n => { mapCounts[n] = 0; });
-
-                    if (Array.isArray(rawList)) {
-                        rawList.forEach(item => {
-                            const upperName = String(item.nama || "").trim().toUpperCase();
-                            const idx = allowedUpper.indexOf(upperName);
-                            if (idx !== -1) {
-                                mapCounts[ADMIN_ALLOWED_PETUGAS[idx]] += Number(item.jumlah || 0);
-                            }
-                        });
+                const applyResponse = (res) => {
+                    if (res && res.status === 'success') {
+                        rawAdminRekapCache = Array.isArray(res.rekap) ? res.rekap : [];
+                        renderAdminTopThree(rawAdminRekapCache);
+                        renderAdminTable();
+                    } else {
+                        tbody.innerHTML = '<tr><td colspan="3" class="px-4 py-8 text-center text-red-500">Gagal memuat data kinerja.</td></tr>';
                     }
-
-                    rawAdminRekapCache = ADMIN_ALLOWED_PETUGAS.map(nama => ({
-                        nama: nama,
-                        jumlah: mapCounts[nama]
-                    }));
-
-                    renderAdminTopThree(rawAdminRekapCache);
-                    renderAdminTable();
-                }
+                };
 
                 if (typeof google !== 'undefined' && google.script && google.script.run) {
                     google.script.run
-                        .withSuccessHandler(function(res) {
-                            if (res && res.status === 'success') {
-                                if (Array.isArray(res.petugasList) && res.petugasList.length > 0) {
-                                    renderPetugasDropdowns(res.petugasList);
-                                }
-                                applyRekapData(res.rekap);
-                            } else {
-                                tbody.innerHTML = '<tr><td colspan="3" class="px-4 py-6 text-center text-red-500">Gagal memuat data kinerja.</td></tr>';
-                                totalEl.textContent = "0 NIP";
-                            }
+                        .withSuccessHandler(applyResponse)
+                        .withFailureHandler(() => {
+                            tbody.innerHTML = '<tr><td colspan="3" class="px-4 py-8 text-center text-red-500">Terjadi kesalahan saat memuat data.</td></tr>';
                         })
-                        .withFailureHandler(function() {
-                            tbody.innerHTML = '<tr><td colspan="3" class="px-4 py-6 text-center text-red-500">Terjadi kesalahan saat memuat data.</td></tr>';
-                            totalEl.textContent = "0 NIP";
-                        })
-                        .getRekapKinerja(startDate, endDate, "");
+                        .getRekapKinerja(startDate, endDate, '');
                 } else if (GOOGLE_WEB_APP_URL !== "") {
-                    const query = `?action=getRekapKinerja&startDate=${encodeURIComponent(startDate)}&endDate=${encodeURIComponent(endDate)}`;
-                    fetch(GOOGLE_WEB_APP_URL + query)
-                        .then(res => res.json())
-                        .then(data => {
-                            if (data.status === 'success') {
-                                if (Array.isArray(data.petugasList) && data.petugasList.length > 0) {
-                                    renderPetugasDropdowns(data.petugasList);
-                                }
-                                applyRekapData(data.rekap);
-                            } else {
-                                tbody.innerHTML = '<tr><td colspan="3" class="px-4 py-6 text-center text-red-500">Gagal memuat data kinerja.</td></tr>';
-                                totalEl.textContent = "0 NIP";
-                            }
-                        })
+                    const params = new URLSearchParams({
+                        action: 'getRekapKinerja',
+                        startDate: startDate || '',
+                        endDate: endDate || ''
+                    });
+                    fetch(GOOGLE_WEB_APP_URL + "?" + params.toString())
+                        .then(r => r.json())
+                        .then(applyResponse)
                         .catch(() => {
-                            tbody.innerHTML = '<tr><td colspan="3" class="px-4 py-6 text-center text-red-500">Gagal terhubung ke server.</td></tr>';
-                            totalEl.textContent = "0 NIP";
+                            tbody.innerHTML = '<tr><td colspan="3" class="px-4 py-8 text-center text-red-500">Gagal terhubung ke server.</td></tr>';
                         });
                 } else {
-                    applyRekapData([]);
+                    // Fallback tampilan simulasi jika GOOGLE_WEB_APP_URL belum diisi
+                    const fallbackList = ADMIN_ALLOWED_PETUGAS.map(nama => ({ nama, jumlah: 0 }));
+                    applyResponse({ status: 'success', rekap: fallbackList });
                 }
             }
 
-            // Tombol Terapkan Filter
             document.getElementById('btnFilterAdmin').addEventListener('click', () => {
-                const startVal = document.getElementById('adminStartDate').value;
-                const endVal = document.getElementById('adminEndDate').value;
-                const petugasVal = adminFilterPetugas.value;
-
-                if (startVal && endVal && startVal > endVal) {
-                    showNotification('Tanggal Mulai tidak boleh lebih besar dari Tanggal Akhir!', 'error');
+                const startDate = document.getElementById('adminStartDate').value;
+                const endDate = document.getElementById('adminEndDate').value;
+                if (startDate && endDate && startDate > endDate) {
+                    showNotification('Tanggal Mulai tidak boleh melebihi Tanggal Akhir!', 'error');
                     return;
                 }
-                loadAdminKinerja(startVal, endVal, petugasVal);
+                loadAdminKinerja(startDate, endDate);
             });
 
-            // Perubahan langsung pada dropdown sortir otomatis mengurutkan ulang tabel
+            document.getElementById('btnResetFilterAdmin').addEventListener('click', () => {
+                document.getElementById('adminStartDate').value = '';
+                document.getElementById('adminEndDate').value = '';
+                adminFilterPetugas.value = '';
+                adminSortOrder.value = 'nama_asc';
+                loadAdminKinerja('', '');
+            });
+
+            adminFilterPetugas.addEventListener('change', () => {
+                if (rawAdminRekapCache.length > 0) {
+                    renderAdminTable();
+                }
+            });
+
             adminSortOrder.addEventListener('change', () => {
                 if (rawAdminRekapCache.length > 0) {
                     renderAdminTable();
                 }
             });
 
-            // Tombol Tampilkan Semua (Reset Filter & Sortir)
-            document.getElementById('btnResetFilterAdmin').addEventListener('click', () => {
-                document.getElementById('adminStartDate').value = "";
-                document.getElementById('adminEndDate').value = "";
-                adminFilterPetugas.value = "";
-                adminSortOrder.value = "nama_asc";
-                loadAdminKinerja("", "", "");
-            });
-
-            // --- Modal Tambah Nama Petugas ---
-            const addPetugasModal = document.getElementById('addPetugasModal');
-            const newPetugasNameInput = document.getElementById('newPetugasName');
-            const addPetugasError = document.getElementById('addPetugasError');
-            const btnSaveAddPetugas = document.getElementById('btnSaveAddPetugas');
-
-            function openAddPetugasModal() {
-                newPetugasNameInput.value = "";
-                addPetugasError.classList.add('hidden');
-                addPetugasModal.classList.remove('hidden');
-                newPetugasNameInput.focus();
-            }
-
-            function closeAddPetugasModal() {
-                addPetugasModal.classList.add('hidden');
-            }
-
-            document.getElementById('btnOpenAddPetugas').addEventListener('click', openAddPetugasModal);
-            document.getElementById('btnCloseModalX').addEventListener('click', closeAddPetugasModal);
-            document.getElementById('btnCancelAddPetugas').addEventListener('click', closeAddPetugasModal);
-
-            newPetugasNameInput.addEventListener('input', function() {
-                this.value = this.value.replace(/[^a-zA-Z\s.]/g, '');
-                addPetugasError.classList.add('hidden');
-            });
-
-            function handleSaveNewPetugas() {
-                const namaBaru = newPetugasNameInput.value.trim().replace(/\s+/g, ' ');
-                if (!namaBaru) {
-                    addPetugasError.textContent = "Nama petugas tidak boleh kosong.";
-                    addPetugasError.classList.remove('hidden');
-                    return;
-                }
-
-                const sudahAda = daftarPetugasList.some(n => n.toLowerCase() === namaBaru.toLowerCase());
-                if (sudahAda) {
-                    addPetugasError.textContent = `Nama petugas "${namaBaru}" sudah terdaftar.`;
-                    addPetugasError.classList.remove('hidden');
-                    return;
-                }
-
-                btnSaveAddPetugas.disabled = true;
-                btnSaveAddPetugas.textContent = "Menyimpan...";
-
-                if (typeof google !== 'undefined' && google.script && google.script.run) {
-                    google.script.run
-                        .withSuccessHandler(function(res) {
-                            btnSaveAddPetugas.disabled = false;
-                            btnSaveAddPetugas.textContent = "Simpan Petugas";
-                            if (res && res.status === 'success') {
-                                if (Array.isArray(res.petugasList)) {
-                                    renderPetugasDropdowns(res.petugasList);
-                                }
-                                closeAddPetugasModal();
-                                showNotification(res.message, 'success');
-                            } else {
-                                addPetugasError.textContent = (res && res.message) ? res.message : "Gagal menambahkan petugas.";
-                                addPetugasError.classList.remove('hidden');
-                            }
-                        })
-                        .withFailureHandler(function(err) {
-                            btnSaveAddPetugas.disabled = false;
-                            btnSaveAddPetugas.textContent = "Simpan Petugas";
-                            addPetugasError.textContent = "Gagal menyimpan: " + err;
-                            addPetugasError.classList.remove('hidden');
-                        })
-                        .addPetugas(namaBaru);
-                } else if (GOOGLE_WEB_APP_URL !== "") {
-                    fetch(GOOGLE_WEB_APP_URL, {
-                        method: 'POST',
-                        body: JSON.stringify({ action: 'addPetugas', nama: namaBaru })
-                    })
-                    .then(res => res.json())
-                    .then(result => {
-                        if (result.status === 'success') {
-                            if (Array.isArray(result.petugasList)) {
-                                renderPetugasDropdowns(result.petugasList);
-                            }
-                            closeAddPetugasModal();
-                            showNotification(result.message, 'success');
-                        } else {
-                            addPetugasError.textContent = result.message || "Gagal menambahkan petugas.";
-                            addPetugasError.classList.remove('hidden');
-                        }
-                    })
-                    .catch(() => {
-                        addPetugasError.textContent = "Gagal menghubungi server.";
-                        addPetugasError.classList.remove('hidden');
-                    })
-                    .finally(() => {
-                        btnSaveAddPetugas.disabled = false;
-                        btnSaveAddPetugas.textContent = "Simpan Petugas";
-                    });
-                } else {
-                    const updated = [...daftarPetugasList, namaBaru];
-                    renderPetugasDropdowns(updated);
-                    btnSaveAddPetugas.disabled = false;
-                    btnSaveAddPetugas.textContent = "Simpan Petugas";
-                    closeAddPetugasModal();
-                    showNotification(`Petugas "${namaBaru}" ditambahkan (Mode Lokal).`, 'success');
-                }
-            }
-
-            btnSaveAddPetugas.addEventListener('click', handleSaveNewPetugas);
-            newPetugasNameInput.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') {
-                    e.preventDefault();
-                    handleSaveNewPetugas();
-                }
-            });
-
-            // --- Ekspor Kinerja ke Excel (Selaras dengan Filter & Sortir Aktif) ---
+            // --- Ekspor Laporan Kinerja ke Excel (.xlsx) Sesuai Filter & Sortir Aktif ---
             document.getElementById('btnEksporKinerja').addEventListener('click', () => {
                 if (!adminKinerjaCache || adminKinerjaCache.length === 0) {
                     showNotification('Tidak ada data kinerja untuk diekspor.', 'error');
@@ -1036,47 +929,140 @@
                 const petugasText = document.getElementById('adminPetugasLabel').textContent;
                 const sortText = document.getElementById('adminSortLabel').textContent;
 
-                const worksheetData = [
-                    ["LAPORAN CAPAIAN KINERJA PETUGAS - ARSIP TERCECER PENSIUN"],
+                const wsData = [
+                    ["LAPORAN CAPAIAN KINERJA PETUGAS ARSIP PENSIUN"],
                     ["Periode", periodText],
                     ["Filter Petugas", petugasText],
                     ["Urutan Data", sortText],
+                    ["Tanggal Ekspor", new Date().toLocaleDateString('id-ID', dateOptions)],
                     [],
                     ["No", "Nama Petugas", "Jumlah NIP Diinput"]
                 ];
 
-                adminKinerjaCache.forEach((item, index) => {
-                    worksheetData.push([index + 1, item.nama, Number(item.jumlah || 0)]);
+                adminKinerjaCache.forEach((row, index) => {
+                    wsData.push([index + 1, row.nama, Number(row.jumlah) || 0]);
                 });
 
-                worksheetData.push(["", "Total Keseluruhan", Number(adminTotalCache || 0)]);
+                wsData.push([]);
+                wsData.push(["", "Total Akumulasi NIP", adminTotalCache]);
 
                 const wb = XLSX.utils.book_new();
-                const ws = XLSX.utils.aoa_to_sheet(worksheetData);
-                ws['!cols'] = [{ wch: 6 }, { wch: 36 }, { wch: 24 }];
+                const ws = XLSX.utils.aoa_to_sheet(wsData);
+                ws['!cols'] = [{ wch: 6 }, { wch: 35 }, { wch: 22 }];
 
                 XLSX.utils.book_append_sheet(wb, ws, "Capaian Kinerja");
+                const fileName = `Capaian_Kinerja_Petugas_${getTodayISODate()}.xlsx`;
+                XLSX.writeFile(wb, fileName);
 
-                const todayFileStr = new Date().toISOString().slice(0, 10);
-                XLSX.writeFile(wb, `Capaian_Kinerja_Petugas_${todayFileStr}.xlsx`);
-                showNotification('Laporan Excel berhasil diunduh!', 'success');
+                showNotification('Laporan kinerja berhasil diekspor ke Excel!', 'success');
             });
 
             // ================================================================
-            // LOGIKA LOGIN & FORM PENGINPUTAN PETUGAS
+            // MODAL TAMBAH NAMA PETUGAS BARU (KHUSUS ADMIN)
+            // ================================================================
+            const addPetugasModal = document.getElementById('addPetugasModal');
+            const newPetugasNameInput = document.getElementById('newPetugasName');
+            const addPetugasError = document.getElementById('addPetugasError');
+            const btnSaveNewPetugas = document.getElementById('btnSaveNewPetugas');
+
+            document.getElementById('btnOpenAddPetugas').addEventListener('click', () => {
+                newPetugasNameInput.value = '';
+                addPetugasError.classList.add('hidden');
+                addPetugasModal.classList.remove('hidden');
+                addPetugasModal.classList.add('flex');
+                newPetugasNameInput.focus();
+            });
+
+            document.getElementById('btnCancelAddPetugas').addEventListener('click', () => {
+                addPetugasModal.classList.add('hidden');
+                addPetugasModal.classList.remove('flex');
+            });
+
+            btnSaveNewPetugas.addEventListener('click', () => {
+                const namaBaru = newPetugasNameInput.value.trim().replace(/\s+/g, ' ');
+                if (!namaBaru) {
+                    addPetugasError.textContent = 'Nama petugas tidak boleh kosong.';
+                    addPetugasError.classList.remove('hidden');
+                    return;
+                }
+
+                addPetugasError.classList.add('hidden');
+                btnSaveNewPetugas.disabled = true;
+                btnSaveNewPetugas.textContent = 'Menyimpan...';
+
+                const onAddSuccess = (res) => {
+                    btnSaveNewPetugas.disabled = false;
+                    btnSaveNewPetugas.textContent = 'Simpan Petugas';
+
+                    if (res && res.status === 'success') {
+                        if (Array.isArray(res.petugasList)) {
+                            renderPetugasDropdowns(res.petugasList);
+                        } else {
+                            daftarPetugasList.push(namaBaru);
+                            renderPetugasDropdowns(daftarPetugasList);
+                        }
+                        addPetugasModal.classList.add('hidden');
+                        addPetugasModal.classList.remove('flex');
+                        showNotification(res.message || 'Petugas berhasil ditambahkan!', 'success');
+                    } else {
+                        addPetugasError.textContent = (res && res.message) ? res.message : 'Gagal menambahkan petugas.';
+                        addPetugasError.classList.remove('hidden');
+                    }
+                };
+
+                if (typeof google !== 'undefined' && google.script && google.script.run) {
+                    google.script.run
+                        .withSuccessHandler(onAddSuccess)
+                        .withFailureHandler((err) => {
+                            btnSaveNewPetugas.disabled = false;
+                            btnSaveNewPetugas.textContent = 'Simpan Petugas';
+                            addPetugasError.textContent = 'Gagal menyimpan: ' + err;
+                            addPetugasError.classList.remove('hidden');
+                        })
+                        .addPetugas(namaBaru);
+                } else if (GOOGLE_WEB_APP_URL !== "") {
+                    fetch(GOOGLE_WEB_APP_URL, {
+                        method: 'POST',
+                        body: JSON.stringify({ action: 'addPetugas', nama: namaBaru })
+                    })
+                    .then(r => r.json())
+                    .then(onAddSuccess)
+                    .catch(() => {
+                        btnSaveNewPetugas.disabled = false;
+                        btnSaveNewPetugas.textContent = 'Simpan Petugas';
+                        addPetugasError.textContent = 'Gagal menghubungi server.';
+                        addPetugasError.classList.remove('hidden');
+                    });
+                } else {
+                    const exists = daftarPetugasList.some(n => n.toLowerCase() === namaBaru.toLowerCase());
+                    if (exists) {
+                        onAddSuccess({ status: 'error', message: `Nama petugas '${namaBaru}' sudah terdaftar.` });
+                    } else {
+                        daftarPetugasList.push(namaBaru);
+                        onAddSuccess({
+                            status: 'success',
+                            message: `Petugas '${namaBaru}' berhasil ditambahkan.`,
+                            petugasList: daftarPetugasList
+                        });
+                    }
+                }
+            });
+
+            // ================================================================
+            // LOGIKA LOGIN / LOGOUT PETUGAS BIASA
             // ================================================================
             btnMasuk.addEventListener('click', function() {
                 if (!userDropdown.value) {
                     showNotification('Harap pilih nama Anda terlebih dahulu!', 'error');
                     return;
                 }
-                
+
                 currentUser = userDropdown.value;
                 document.getElementById('activeUserDisplay').textContent = currentUser;
-                
+
                 document.getElementById('loginView').classList.add('hidden');
                 document.getElementById('formView').classList.remove('hidden');
-                
+
                 showNotification(`Selamat bekerja, ${currentUser}!`, 'success');
                 loadTodayKinerja(currentUser);
                 validateNipStatus();
@@ -1084,17 +1070,20 @@
 
             document.getElementById('btnSelesai').addEventListener('click', () => {
                 currentUser = "";
-                userDropdown.value = ""; 
+                userDropdown.value = "";
                 resetForm();
                 document.getElementById('formView').classList.add('hidden');
                 document.getElementById('loginView').classList.remove('hidden');
                 loadTotalKinerja();
             });
 
-            // --- Helper Error Form ---
+            // ================================================================
+            // FUNGSI VALIDASI & PENGUNCIAN FORM PENGINPUTAN
+            // ================================================================
             function setError(id, message) {
                 const el = document.getElementById(id);
                 const inputEl = document.getElementById(id.replace('Error', ''));
+                if (!el || !inputEl) return;
                 if (message) {
                     el.innerText = message;
                     el.classList.remove('hidden');
@@ -1105,7 +1094,6 @@
                 }
             }
 
-            // --- Validasi NIP & Penguncian Kolom Lanjutan (Tanggal selalu terbuka) ---
             function validateNipStatus() {
                 const type = nipType.value;
                 const val = nipInput.value.replace(/[^0-9]/g, '');
@@ -1125,6 +1113,7 @@
                     setError('nipError', '');
                 }
 
+                // Kolom Tanggal selalu terbuka; kolom lainnya terbuka jika NIP valid
                 instansiInput.disabled = !isValid;
                 lantaiInput.disabled = !isValid;
                 rollopackInput.disabled = !isValid;
@@ -1133,13 +1122,18 @@
                 btnSimpan.disabled = !isValid;
             }
 
+            // --- Event Listener Input Form ---
             tanggalInput.addEventListener('change', () => {
-                setError('tanggalError', '');
+                if (tanggalInput.value) {
+                    setError('tanggalError', '');
+                }
             });
 
             nipType.addEventListener('change', () => {
                 nipInput.value = '';
-                nipInput.placeholder = nipType.value === 'baru' ? "Contoh: 198001012010011001 (18 Digit)" : "Contoh: 12345678 (8 Digit)";
+                nipInput.placeholder = nipType.value === 'baru'
+                    ? "Contoh: 198001012010011001 (18 Digit)"
+                    : "Contoh: 12345678 (8 Digit)";
                 validateNipStatus();
             });
 
@@ -1148,7 +1142,7 @@
                 const allowedKeys = ['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Tab', 'Enter'];
                 if (this.value.length >= max && !allowedKeys.includes(e.key) && !e.ctrlKey && !e.metaKey) {
                     if (this.selectionStart === this.selectionEnd) {
-                        e.preventDefault(); 
+                        e.preventDefault();
                         if (nipType.value === 'baru' && this.value.slice(-3) === '000') {
                             setError('nipError', '3 digit terakhir NIP Baru tidak boleh 000.');
                         } else {
@@ -1172,13 +1166,14 @@
                 });
             });
 
+            // Filter khusus kolom Instansi: hanya huruf alfabet dan spasi
             instansiInput.addEventListener('input', function() {
                 this.value = this.value.replace(/[^a-zA-Z\s]/g, '');
-                setError('instansiError', '');
+                if (this.value.trim()) setError('instansiError', '');
             });
 
             lantaiInput.addEventListener('change', () => {
-                setError('lantaiError', '');
+                if (lantaiInput.value) setError('lantaiError', '');
             });
 
             rollopackInput.addEventListener('input', (e) => {
@@ -1194,55 +1189,68 @@
                 }
             });
 
-            // --- Simpan Data ke Spreadsheet ---
+            // --- Fungsi Simpan Data ke Spreadsheet ---
             btnSimpan.addEventListener('click', () => {
                 let isValid = true;
-                const tanggalVal = tanggalInput.value;
                 const type = nipType.value;
                 const nipVal = nipInput.value;
-                const instansiVal = instansiInput.value.trim();
-                const lantaiVal = lantaiInput.value;
                 const rollopackVal = rollopackInput.value;
 
-                if (!tanggalVal) {
+                if (!tanggalInput.value) {
                     setError('tanggalError', 'Tanggal wajib dipilih.');
                     isValid = false;
-                }
-                if (!instansiVal) {
-                    setError('instansiError', 'Instansi wajib diisi.');
-                    isValid = false;
-                }
-                if (!lantaiVal) {
-                    setError('lantaiError', 'Lantai wajib dipilih.');
-                    isValid = false;
-                }
-                if (rollopackVal.length !== 3) {
-                    setError('rollopackError', 'Rollopack wajib 3 digit angka.');
-                    isValid = false;
+                } else {
+                    setError('tanggalError', '');
                 }
 
-                let lemariVal = '', rakVal = '';
+                if (!instansiInput.value.trim()) {
+                    setError('instansiError', 'Instansi wajib diisi.');
+                    isValid = false;
+                } else {
+                    setError('instansiError', '');
+                }
+
+                if (!lantaiInput.value) {
+                    setError('lantaiError', 'Lantai wajib dipilih.');
+                    isValid = false;
+                } else {
+                    setError('lantaiError', '');
+                }
+
+                if (rollopackVal.length !== 3) {
+                    setError('rollopackError', 'Rollopack wajib 3 digit.');
+                    isValid = false;
+                } else {
+                    setError('rollopackError', '');
+                }
+
+                let lemariVal = '';
+                let rakVal = '';
                 if (!lemariContainer.classList.contains('hidden')) {
                     lemariVal = lemariInput.value;
                     rakVal = rakInput.value;
                     if (lemariVal.length !== 1) {
                         setError('lemariError', 'Wajib 1 digit.');
                         isValid = false;
+                    } else {
+                        setError('lemariError', '');
                     }
                     if (rakVal.length !== 1) {
                         setError('rakError', 'Wajib 1 digit.');
                         isValid = false;
+                    } else {
+                        setError('rakError', '');
                     }
                 }
 
                 if (isValid) {
                     const payload = {
-                        tanggal: tanggalVal,
                         petugas: currentUser,
+                        tanggal: tanggalInput.value,
                         nipType: type,
                         nip: nipVal,
-                        instansi: instansiVal,
-                        lantai: lantaiVal,
+                        instansi: instansiInput.value.trim(),
+                        lantai: lantaiInput.value,
                         rollopack: rollopackVal,
                         lemari: lemariVal,
                         rak: rakVal
@@ -1282,13 +1290,12 @@
                                 showNotification('Gagal: ' + result.message, 'error');
                             }
                         })
-                        .catch(error => {
+                        .catch(() => {
                             showNotification('Gagal menghubungi server.', 'error');
-                            console.error(error);
                         })
                         .finally(() => {
-                            btnSimpan.disabled = false;
                             btnSimpan.innerText = "Simpan Data";
+                            validateNipStatus();
                         });
                     } else {
                         showNotification('Tidak terhubung ke server. Harap isi variabel GOOGLE_WEB_APP_URL.', 'error');
@@ -1299,10 +1306,14 @@
             });
 
             function resetForm() {
+                const preservedDate = tanggalInput.value || getTodayISODate();
                 form.reset();
+                tanggalInput.value = preservedDate;
                 lemariContainer.classList.add('hidden');
                 ['tanggal', 'nip', 'instansi', 'lantai', 'rollopack', 'lemari', 'rak'].forEach(id => setError(id + 'Error', ''));
-                nipInput.placeholder = nipType.value === 'baru' ? "Contoh: 198001012010011001 (18 Digit)" : "Contoh: 12345678 (8 Digit)";
+                nipInput.placeholder = nipType.value === 'baru'
+                    ? "Contoh: 198001012010011001 (18 Digit)"
+                    : "Contoh: 12345678 (8 Digit)";
                 validateNipStatus();
             }
 
@@ -1310,7 +1321,7 @@
             function showNotification(message, type) {
                 const notif = document.getElementById('notification');
                 document.getElementById('notifMessage').innerText = message;
-                
+
                 const icon = document.getElementById('notifIcon');
                 if (type === 'error') {
                     icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />';
@@ -1326,8 +1337,10 @@
                 clearTimeout(notifTimeout);
                 notifTimeout = setTimeout(() => notif.classList.add('translate-x-full', 'opacity-0'), 4000);
             }
-            
-            // Inisialisasi kunci form awal (Tanggal tetap terbuka)
+
+            // Inisialisasi data & kunci form awal (Tanggal tetap terbuka)
+            loadDaftarPetugas();
+            loadTotalKinerja();
             validateNipStatus();
         });
     </script>
